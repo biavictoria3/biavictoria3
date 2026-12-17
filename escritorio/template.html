@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritório BySocial</title>
+<meta name="claude:search" content="Escritório virtual de uma agência de social media, visto de lado como um prédio de três andares, com uma bonequinha em cada mesa representando uma agente de IA. Cada agente mostra se está trabalhando, esperando aprovação, concluiu ou deu erro; quem precisa da chefe sobe pelo elevador e faz fila na porta da sala dela na cobertura. Clique numa agente para ver tarefa, última entrega e o prompt dela, e simule entregas, aprovações e revisões da gerente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061211);--ink:light-dark(#0b0f0f,#eef6f5);--mut:light-dark(#4a5857,#a3b9b7);
+--teal:#0f8b8d;--deep:light-dark(#0a5c5e,#7fd1cc);--tint:light-dark(#e4f3f2,#0f2a29);--line:light-dark(#dfe7e6,#1c3533);
+--card:light-dark(#ffffff,#0b1c1b);--head:#0b0f0f;
+--sky1:light-dark(#d9f0ee,#020908);--sky2:light-dark(#ffffff,#0b2624);--far:light-dark(#c3e2df,#0d2b29);--far2:light-dark(#a9d5d1,#123734);
+--wall:light-dark(#fbfdfd,#0d1f1e);--wall2:light-dark(#eef6f5,#0a1918);--slab:light-dark(#0b0f0f,#000000);--frame:light-dark(#0a5c5e,#0c4a4b);
+--win:light-dark(#cfeae7,#173f3d);--desk:light-dark(#0b0f0f,#e9f2f1);--deskt:light-dark(#ffffff,#0b0f0f);--chair:light-dark(#3a4847,#55706d);
+--mon:light-dark(#1d2a29,#cfe5e2);--shaft:light-dark(#e6efee,#091615);--car:light-dark(#ffffff,#123230);--door:light-dark(#b9cfcc,#2a4946);
+--s-work:#0f8b8d;--s-wait:#f2c230;--s-done:light-dark(#0b0f0f,#ffffff);--s-err:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,select{font:inherit}
+.band{padding-block:clamp(22px,3.5vw,52px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--head);color:#fff}
+header .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,5vw,52px)}
+header h1 b{font-weight:700;color:#7fd1cc}
+header p{margin:6px 0 0;color:#c6d6d4;max-width:60ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:#dfe9e8}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;border:2px solid var(--bg)}
+header .dot{border-color:var(--head)}
+.d-trabalhando{background:var(--s-work)}.d-aprovacao{background:var(--s-wait)}.d-concluido{background:var(--s-done)}.d-erro{background:var(--s-err)}
+header .d-concluido{background:#fff}
+main.band{padding-top:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+@media(max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:var(--sky2);border:1px solid var(--line)}
+#bld{display:block;width:100%;height:auto}
+#bld text{font-family:Manrope,sans-serif}
+.fl{font-family:"Cormorant Garamond",serif!important;font-weight:700;font-size:26px;fill:var(--ink)}
+.fs{font-size:15px;fill:var(--mut);font-weight:600}
+.nm{font-size:15px;font-weight:700;fill:var(--deskt);text-anchor:middle;pointer-events:none}
+.ag{cursor:pointer}
+.ag:focus{outline:none}.ag:focus-visible .ring,.ag.sel .ring{opacity:1}
+.ring{opacity:0;fill:none;stroke:var(--teal);stroke-width:3}
+.ag.seated .legs{display:none}
+.walking .l1{animation:sw .42s ease-in-out infinite alternate}
+.walking .l2{animation:sw .42s ease-in-out infinite alternate-reverse}
+.l1,.l2{transform-box:fill-box;transform-origin:50% 0}
+@keyframes sw{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.bub circle.b{stroke:var(--wall);stroke-width:2.5}
+.work .typing circle{animation:tp 1.2s infinite}
+.work .typing circle:nth-child(2){animation-delay:.2s}.work .typing circle:nth-child(3){animation-delay:.4s}
+@keyframes tp{0%,60%,100%{opacity:.35}30%{opacity:1}}
+.pulse{animation:pu 1.4s ease-in-out infinite}
+@keyframes pu{50%{opacity:.35}}
+.screen{fill:var(--teal);opacity:.85}
+@media(prefers-reduced-motion:reduce){.walking .l1,.walking .l2,.work .typing circle,.pulse{animation:none}}
+.toasts{position:absolute;top:10px;left:10px;right:10px;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{pointer-events:auto;background:var(--head);color:#fff;border-radius:12px;padding:10px 14px 10px 12px;display:flex;gap:10px;align-items:center;max-width:520px;box-shadow:0 8px 28px #0004;font-size:15px;border:1px solid #ffffff22}
+.toast button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;flex:none}
+aside{display:grid;gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h2{font-size:28px;margin-bottom:10px}
+.box h2 small{font:600 15px Manrope,sans-serif;color:var(--mut);margin-left:6px}
+label{font-size:14px;color:var(--mut);font-weight:600;display:block;margin-bottom:6px}
+select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.2;text-align:left;display:flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--teal)}
+.btn:focus-visible,select:focus-visible,.card:focus-visible,.qi:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.wide{grid-column:1/-1;justify-content:center}
+.btn:disabled{opacity:.45;cursor:default}
+#queue{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--tint);cursor:pointer}
+.qi b{display:block;font-size:15px}.qi span{display:block;font-size:14px;color:var(--mut);line-height:1.3}
+.qi .n{font:700 22px "Cormorant Garamond",serif;width:22px;text-align:center}
+.qi button{min-height:40px;padding:6px 10px;border-radius:8px;border:0;background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.empty{color:var(--mut);font-size:15px;margin:0}
+#log{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto;font-size:14px}
+#log li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;color:var(--mut)}
+#log li b{color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.team{border-top:1px solid var(--line)}
+.team h2,.real h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.team>.in>p,.real>.in>p{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.floor{margin-top:22px}
+.floor h3{font-size:26px;margin-bottom:10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.floor h3 small{font:500 15px Manrope,sans-serif;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--ink);display:grid;gap:4px;font:inherit}
+.card:hover{border-color:var(--teal)}
+.card .t{display:flex;gap:8px;align-items:center;font-weight:700;font-size:17px}
+.card .c{color:var(--deep);font-size:14px;font-weight:600}
+.card .d{color:var(--mut);font-size:14px;line-height:1.4}
+.real{background:var(--head);color:#fff}
+.real>.in>p{color:#c6d6d4}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{border-radius:14px;padding:18px;background:#ffffff0d;border:1px solid #ffffff1f}
+.col h3{font-size:26px;margin-bottom:8px;color:#fff}
+.col.c2{background:#0f8b8d33;border-color:#0f8b8d66}
+.col.c3{background:#ffffff;color:#0b0f0f}.col.c3 h3{color:#0b0f0f}
+.col ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+/* painel */
+#scrim{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.on{opacity:1;pointer-events:auto}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);color:var(--ink);transform:translateX(102%);transition:transform .25s ease;overflow:auto;box-shadow:-10px 0 40px #0003;z-index:5;padding:0 0 24px}
+#panel.on{transform:none}
+@media(prefers-reduced-motion:reduce){#panel,#scrim{transition:none}}
+.ph{background:var(--head);color:#fff;padding:18px 18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;position:sticky;top:0;z-index:1}
+.ph h2{font-size:38px}
+.ph p{margin:2px 0 0;color:#c6d6d4;font-size:15px}
+.ph svg{width:56px;height:76px}
+.x{background:#ffffff1a;color:#fff;border:0;border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer}
+.pb{padding:16px 18px;display:grid;gap:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--tint);font-weight:700;font-size:15px;justify-self:start}
+.fld h4{margin:0 0 3px;font-size:14px;color:var(--mut);font-weight:600}
+.fld p{margin:0}
+.fld.hi{background:var(--tint);border-radius:12px;padding:12px}
+.pb ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.t-claude{background:var(--tint);color:var(--deep)}.t-conectado{background:var(--teal);color:#fff}.t-externo{background:var(--ink);color:var(--bg)}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background:var(--tint);padding:12px;border-radius:10px;max-height:340px;overflow:auto;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div>
+   <h1>Escritório <b>BySocial</b></h1>
+   <p>Dezesseis agentes em três andares. Quem termina ou precisa de você sobe de elevador e espera na porta da sua sala.</p>
+  </div>
+  <div class="legend" aria-label="Legenda de status">
+   <span><i class="dot d-trabalhando"></i>Trabalhando</span>
+   <span><i class="dot d-aprovacao"></i>Esperando sua aprovação</span>
+   <span><i class="dot d-concluido"></i>Concluído</span>
+   <span><i class="dot d-erro"></i>Com erro</span>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in grid">
+  <div class="stage">
+   <svg id="bld" viewBox="0 0 1000 700" role="img" aria-label="Prédio da BySocial visto de lado, com três andares, mesas, agentes e elevador">
+    <defs>
+     <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+     <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--win)"/><stop offset="1" style="stop-color:var(--wall2)"/></linearGradient>
+    </defs>
+    <rect width="1000" height="700" fill="url(#gs)"/>
+    <g id="city"></g>
+    <rect x="0" y="640" width="1000" height="60" fill="var(--slab)"/>
+    <g id="shell"></g>
+    <g id="lSeat"></g>
+    <g id="lDesk"></g>
+    <g id="lCar"></g>
+    <g id="lWalk"></g>
+    <g id="lCarF"></g>
+   </svg>
+   <div class="toasts" id="toasts" aria-live="polite"></div>
+  </div>
+
+  <aside>
+   <section class="box" aria-labelledby="hq">
+    <h2 id="hq">Na sua porta <small id="qc"></small></h2>
+    <ul id="queue"></ul>
+    <p class="empty" id="qe" hidden>Ninguém esperando. Pode trabalhar em paz.</p>
+   </section>
+   <section class="box" aria-labelledby="hs">
+    <h2 id="hs">Simular</h2>
+    <label for="who">Qual agente</label>
+    <select id="who"></select>
+    <div class="btns">
+     <button class="btn" id="bDone" type="button"><i class="dot d-concluido"></i>Tarefa concluída</button>
+     <button class="btn" id="bAsk" type="button"><i class="dot d-aprovacao"></i>Preciso de aprovação</button>
+     <button class="btn" id="bRev" type="button"><i class="dot d-trabalhando"></i>Gerente revisando</button>
+     <button class="btn" id="bRedo" type="button"><i class="dot d-erro"></i>Mandar refazer</button>
+     <button class="btn pri wide" id="bNext" type="button">Atender a próxima da fila</button>
+    </div>
+    <p class="note">Simulação. Nada aqui lê ou envia mensagens de verdade.</p>
+   </section>
+   <section class="box" aria-labelledby="hl">
+    <h2 id="hl">Diário de hoje</h2>
+    <ul id="log"></ul>
+   </section>
+  </aside>
+ </div>
+</main>
+
+<section class="band team" aria-labelledby="ht">
+ <div class="in">
+  <h2 id="ht">A equipe</h2>
+  <p>Clique em qualquer agente para ver o que recebe, o que entrega, as ferramentas, quando para e pede sua aprovação, e copiar o prompt para criar o Projeto dela no Claude.</p>
+  <div id="team"></div>
+ </div>
+</section>
+
+<section class="band real" aria-labelledby="hr">
+ <div class="in">
+  <h2 id="hr">O que é real e o que é visual</h2>
+  <p>Para não ter surpresa: este escritório mostra como o trabalho circula, mas as agentes trabalham de verdade dentro do Claude, uma por Projeto.</p>
+  <div class="cols">
+   <div class="col"><h3>Só visual</h3><ul>
+    <li>Este escritório inteiro: bonequinhas, elevador, fila e status são simulação.</li>
+    <li>Os botões de simular não falam com nenhuma agente real.</li>
+    <li>Tarefas mostradas aqui são exemplos, não trabalho feito.</li></ul></div>
+   <div class="col c2"><h3>Funciona no Claude</h3><ul>
+    <li>Cada agente como Projeto, com o prompt dela: você manda o material e ela entrega o rascunho.</li>
+    <li>Busca na web para Lia e Duda.</li>
+    <li>Skills que você já tem: proposta BySocial (Vera), carrossel (Iris), Método Abelha (Rita).</li>
+    <li>Trello, Metricool, Google Drive e Canva já conectados na sua conta.</li></ul></div>
+   <div class="col c3"><h3>Precisa conectar</h3><ul>
+    <li>WhatsApp: não existe conector. Exportar a conversa ou montar uma automação.</li>
+    <li>Instagram: o conector existe, mas precisa autorizar.</li>
+    <li>Gerenciador de Anúncios da Meta: por enquanto prints ou CSV.</li>
+    <li>Biblioteca de Anúncios e perfis: Claude in Chrome.</li>
+    <li>Helena às 17h30: precisa de uma tarefa agendada.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<div id="scrim"></div>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="pn" tabindex="-1"></div>
+
+<script>
+{
+const A=/*__AGENTS__*/[];
+const NS='http://www.w3.org/2000/svg';
+const $=i=>document.getElementById(i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FY={1:630,2:440,3:250};
+const FH=180, ELX=912, WAITX=842, CARX=874, CARW=76;
+const FLOORN={1:'Andar 1',2:'Andar 2',3:'Cobertura'};
+const ST={trabalhando:'Trabalhando',aprovacao:'Esperando sua aprovação',concluido:'Concluído',erro:'Com erro'};
+const SC={trabalhando:'var(--s-work)',aprovacao:'var(--s-wait)',concluido:'var(--s-done)',erro:'var(--s-err)'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk=(t,at,p)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(p)p.appendChild(e);return e};
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const byId={};A.forEach(a=>byId[a.id]=a);
+
+/* ---------- cenário ---------- */
+const city=$('city');
+[[0,520,90,120],[80,470,70,170],[150,540,110,100],[880,500,120,140],[930,450,70,190]].forEach(([x,y,w,h])=>mk('rect',{x,y,width:w,height:h,fill:'var(--far)'},city));
+[[20,560,60,80],[110,520,50,120],[950,540,50,100]].forEach(([x,y,w,h])=>mk('rect',{x,y,width:w,height:h,fill:'var(--far2)'},city));
+const sh=$('shell');
+const B={x:28,w:944,top:52};
+mk('rect',{x:B.x-6,y:B.top,width:B.w+12,height:640-B.top,fill:'var(--frame)'},sh);
+// telhado e letreiro
+mk('rect',{x:B.x+240,y:20,width:360,height:32,rx:4,fill:'var(--slab)'},sh);
+const sg=mk('text',{x:B.x+420,y:44,'text-anchor':'middle',fill:'#7fd1cc','font-size':22,'font-weight':700,'letter-spacing':'.5'},sh);sg.textContent='BySocial';
+sg.setAttribute('style','font-family:"Cormorant Garamond",serif');
+[3,2,1].forEach(k=>{
+ const y=FY[k]-FH;
+ mk('rect',{x:B.x,y,width:CARX-B.x-6,height:FH,fill:'var(--wall)'},sh);
+ // janelas ao fundo
+ for(let wx=B.x+16;wx<CARX-90;wx+=118) mk('rect',{x:wx,y:y+22,width:96,height:68,rx:3,fill:'url(#gw)'},sh);
+ mk('rect',{x:B.x,y:FY[k],width:B.w,height:10,fill:'var(--slab)'},sh);
+ const t=mk('text',{x:B.x+14,y:y+20,class:'fl'},sh);t.textContent=FLOORN[k];
+});
+const sub=[[3,'By, CEO'],[2,'Clientes'],[1,'Prospecção, conteúdo e tráfego']];
+sub.forEach(([k,s])=>{const t=mk('text',{x:B.x+(k==3?132:110),y:FY[k]-FH+19,class:'fs'},sh);t.textContent=s});
+// placas dos clientes no andar 2
+const cl=['Panobianco Marajoara','Nexo Companhia e Cuidado','Team MR','Real One','BySocial'];
+let px=B.x+200;cl.forEach(c=>{const w=c.length*7.6+18;mk('rect',{x:px,y:FY[2]-FH+6,width:w,height:22,rx:11,fill:'var(--tint)'},sh);const t=mk('text',{x:px+w/2,y:FY[2]-FH+21,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'var(--deep)'},sh);t.textContent=c;px+=w+6});
+// sala da By
+const RY=FY[3]-FH;
+mk('rect',{x:B.x,y:RY+30,width:318,height:FH-30,fill:'var(--tint)'},sh);
+mk('rect',{x:B.x+318,y:RY+30,width:6,height:FH-30,fill:'var(--slab)'},sh);
+mk('rect',{x:B.x+300,y:RY+70,width:24,height:FH-70,fill:'var(--teal)'},sh); // porta
+mk('circle',{cx:B.x+305,cy:FY[3]-50,r:2.5,fill:'#fff'},sh);
+const rs=mk('text',{x:B.x+160,y:RY+56,'text-anchor':'middle','font-size':19,'font-weight':700,fill:'var(--ink)'},sh);rs.textContent='Sala da By';
+// mesa e By
+mk('rect',{x:B.x+70,y:FY[3]-84,width:22,height:40,rx:5,fill:'var(--chair)'},sh);
+const byg=mk('g',{transform:`translate(${B.x+86},${FY[3]-6})`},sh);
+byg.innerHTML=figure({s:'#d9a07a',h:'#1b1b1b',hs:'long',t:'#0b0f0f'},true);
+mk('rect',{x:B.x+50,y:FY[3]-42,width:150,height:42,rx:3,fill:'var(--desk)'},sh);
+mk('rect',{x:B.x+46,y:FY[3]-46,width:158,height:6,rx:2,fill:'var(--desk)'},sh);
+mk('rect',{x:B.x+132,y:FY[3]-78,width:44,height:30,rx:3,fill:'var(--mon)'},sh);
+mk('rect',{x:B.x+150,y:FY[3]-48,width:8,height:4,fill:'var(--mon)'},sh);
+const bn=mk('text',{x:B.x+125,y:FY[3]-16,class:'nm'},sh);bn.textContent='By';
+// planta
+mk('rect',{x:B.x+236,y:FY[3]-34,width:26,height:34,rx:4,fill:'var(--slab)'},sh);
+[[249,-60,18],[238,-48,12],[262,-50,12]].forEach(([x,y,r])=>mk('circle',{cx:B.x+x,cy:FY[3]+y,r,fill:'var(--teal)'},sh));
+// poço do elevador
+mk('rect',{x:CARX-4,y:B.top+10,width:CARW+8,height:640-B.top-10,fill:'var(--shaft)'},sh);
+const ind={};
+[1,2,3].forEach(k=>{mk('rect',{x:CARX-4,y:FY[k],width:CARW+8,height:10,fill:'var(--slab)'},sh);
+ mk('rect',{x:CARX+20,y:FY[k]-FH+8,width:36,height:20,rx:4,fill:'var(--slab)'},sh);
+ ind[k]=mk('text',{x:CARX+38,y:FY[k]-FH+23,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#7fd1cc'},sh);});
+// cabina
+const car={y:FY[1]-150,f:1,open:0};
+const cb=mk('g',{},$('lCar'));mk('rect',{x:CARX,y:0,width:CARW,height:150,rx:3,fill:'var(--car)'},cb);mk('rect',{x:CARX,y:0,width:CARW,height:6,fill:'var(--teal)'},cb);
+const cf=mk('g',{},$('lCarF'));
+const dL=mk('rect',{x:CARX,y:6,width:CARW/2,height:144,fill:'var(--door)'},cf);
+const dR=mk('rect',{x:CARX+CARW/2,y:6,width:CARW/2,height:144,fill:'var(--door)'},cf);
+mk('rect',{x:CARX-2,y:0,width:CARW+4,height:150,fill:'none',stroke:'var(--slab)','stroke-width':3,rx:3},cf);
+function drawCar(){cb.setAttribute('transform',`translate(0,${car.y})`);cf.setAttribute('transform',`translate(0,${car.y})`);
+ const w=(CARW/2)*(1-car.open)+2;dL.setAttribute('width',w);dR.setAttribute('x',CARX+CARW-w);dR.setAttribute('width',w);
+ const lbl={1:'1',2:'2',3:'C'}[car.f];[1,2,3].forEach(k=>ind[k].textContent=lbl);}
+
+/* ---------- bonequinha ---------- */
+function figure(l,seated){
+ const hairBack=l.hs==='long'?`<rect x="-11" y="-68" width="11" height="24" rx="5" fill="${l.h}"/>`:'';
+ const bun=l.hs==='bun'?`<circle cx="-8" cy="-71" r="5.5" fill="${l.h}"/>`:'';
+ return `<g class="legs"><rect class="l1" x="-6" y="-27" width="5" height="27" rx="2" fill="#1b1b1b"/><rect class="l2" x="1" y="-27" width="5" height="27" rx="2" fill="#2b2b2b"/></g>
+ ${hairBack}${bun}
+ <path d="M-12,-24 L12,-24 L8,-52 L-8,-52 Z" fill="${l.t}" stroke="${l.t==='#f4f4f2'?'#c9d6d4':'none'}"/>
+ <rect x="-2" y="-50" width="6" height="22" rx="3" fill="${l.t}" stroke="${l.t==='#f4f4f2'?'#c9d6d4':'none'}"/>
+ <circle cx="3" cy="-28" r="3" fill="${l.s}"/>
+ <rect x="-2" y="-57" width="5" height="6" fill="${l.s}"/>
+ <circle cx="-1" cy="-65" r="10.5" fill="${l.h}"/>
+ <circle cx="2.5" cy="-63" r="8.5" fill="${l.s}"/>
+ <path d="M-6,-70 Q2,-77 11,-68 Q4,-71 -4,-66 Z" fill="${l.h}"/>
+ <circle cx="7" cy="-63.5" r="1.2" fill="#111"/>`;
+}
+function bubble(st){
+ const ic={trabalhando:'<g class="typing"><circle cx="-4" r="1.6" fill="#fff"/><circle r="1.6" fill="#fff"/><circle cx="4" r="1.6" fill="#fff"/></g>',
+  aprovacao:'<path d="M0,-5 V1.5" stroke="#0b0f0f" stroke-width="2.6" stroke-linecap="round"/><circle cy="5" r="1.4" fill="#0b0f0f"/>',
+  concluido:'<path d="M-4,0 L-1,3 L4.5,-3.5" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  erro:'<path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'}[st];
+ return `<circle class="b${st==='aprovacao'?' pulse':''}" r="10" fill="${SC[st]}"/>${ic}`;
+}
+
+/* ---------- estado ---------- */
+const xs={1:[100,212,324,436,548,660,772],2:[110,242,374,506,638,770],3:[500,630,760]};
+const fc={1:0,2:0,3:0};
+A.forEach(a=>{a.dx=xs[a.andar][fc[a.andar]++];a.st=a.demo.st;a.atual=a.demo.atual;a.ultima=a.demo.ultima;a.espera=a.demo.espera;a.pi=0;a.q=Promise.resolve();a.floor=a.andar;a.x=a.dx-8;a.dir=1;a.sit=true;a.atDoor=false});
+const queue=[];let sel=null;
+
+// mesas
+const ld=$('lDesk'),ls=$('lSeat'),lw=$('lWalk');
+A.forEach(a=>{const y=FY[a.andar];
+ mk('rect',{x:a.dx-24,y:y-80,width:22,height:40,rx:5,fill:'var(--chair)'},ls);
+ mk('rect',{x:a.dx-45,y:y-46,width:90,height:6,rx:2,fill:'var(--desk)'},ld);
+ mk('rect',{x:a.dx-41,y:y-42,width:82,height:42,rx:3,fill:'var(--desk)'},ld);
+ mk('rect',{x:a.dx+12,y:y-80,width:30,height:32,rx:3,fill:'var(--mon)'},ld);
+ a.scr=mk('rect',{x:a.dx+15,y:y-77,width:24,height:24,rx:2,class:'screen'},ld);
+ mk('rect',{x:a.dx+24,y:y-48,width:6,height:3,fill:'var(--mon)'},ld);
+ const t=mk('text',{x:a.dx,y:y-15,class:'nm'},ld);t.textContent=a.nome;
+ const g=mk('g',{class:'ag',tabindex:0,role:'button','aria-label':a.nome+', '+a.cargo},ls);
+ g.innerHTML=`<ellipse class="ring" cx="0" cy="2" rx="20" ry="5"/><g class="fl2">${figure(a.look)}</g><g class="bub" transform="translate(2,-92)"></g><title>${esc(a.nome)}, ${esc(a.cargo)}</title>`;
+ a.g=g;a.fl=g.querySelector('.fl2');a.bub=g.querySelector('.bub');
+ g.addEventListener('click',()=>openPanel(a));
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPanel(a)}});
+});
+function place(a){a.g.setAttribute('transform',`translate(${a.x.toFixed(1)},${(a.sit?FY[a.floor]-6:a.y??FY[a.floor]).toFixed(1)})`);a.fl.setAttribute('transform',`scale(${a.dir},1)`)}
+function draw(a){a.bub.innerHTML=bubble(a.st);a.g.classList.toggle('work',a.st==='trabalhando');a.g.classList.toggle('seated',a.sit);a.g.classList.toggle('sel',sel===a);
+ a.scr.style.opacity=a.sit&&a.st==='trabalhando'?'.9':'.18';place(a)}
+function setSt(a,st){a.st=st;draw(a);renderAll()}
+
+/* ---------- movimento ---------- */
+function tween(get,set,to,speed){return new Promise(r=>{if(reduce){set(to);return r()}let last=performance.now();
+ const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;const v=get(),d=to-v,s=speed*dt;if(Math.abs(d)<=s){set(to);r()}else{set(v+Math.sign(d)*s);requestAnimationFrame(step)}};requestAnimationFrame(step)})}
+function act(a,fn){a.q=a.q.then(fn).catch(e=>console.error(e));return a.q}
+function stand(a){if(!a.sit)return;a.sit=false;a.y=FY[a.floor];lw.appendChild(a.g);draw(a)}
+function sit(a){a.sit=true;a.dir=1;ls.appendChild(a.g);draw(a)}
+async function walk(a,x){if(Math.abs(a.x-x)<1)return;a.dir=x>a.x?1:-1;a.g.classList.add('walking');place(a);
+ await tween(()=>a.x,v=>{a.x=v;place(a)},x,175);a.g.classList.remove('walking')}
+function moveCar(f){return tween(()=>car.y,v=>{car.y=v;car.riders.forEach(r=>{r.y=v+150;place(r)});drawCar()},FY[f]-150,230).then(()=>{car.f=f;drawCar()})}
+function doors(o){return tween(()=>car.open,v=>{car.open=v;drawCar()},o?1:0,3.2)}
+car.riders=new Set();let lift=Promise.resolve();
+function ride(a,from,to){const p=lift.then(async()=>{await moveCar(from);await doors(true);await walk(a,ELX);car.riders.add(a);
+ await doors(false);await moveCar(to);a.floor=to;await doors(true);car.riders.delete(a)});
+ lift=p.then(()=>sleep(650)).then(()=>doors(false)).catch(()=>{});return p}
+const jit=()=>Math.random()*14-7;
+function spotX(i){const gap=Math.min(36,(840-372)/Math.max(queue.length,1));return 372+i*gap}
+function relayout(){queue.forEach((id,i)=>{const a=byId[id];if(a.atDoor)act(a,async()=>{if(!a.atDoor)return;await walk(a,spotX(i));a.dir=-1;place(a)})})}
+
+function sendUp(a,msg){
+ if(!queue.includes(a.id))queue.push(a.id);renderAll();
+ act(a,async()=>{if(a.atDoor){toast(a,msg);return}
+  stand(a);if(a.floor!==3){await walk(a,WAITX+jit());await ride(a,a.floor,3)}
+  const i=queue.indexOf(a.id);if(i<0)return;
+  await walk(a,spotX(i));a.dir=-1;place(a);a.atDoor=true;toast(a,msg);renderAll()});
+}
+function backToDesk(a){
+ const i=queue.indexOf(a.id);if(i>=0)queue.splice(i,1);a.atDoor=false;relayout();renderAll();
+ return act(a,async()=>{if(a.sit)return;if(a.floor!==a.andar){await walk(a,WAITX+jit());await ride(a,a.floor,a.andar)}await walk(a,a.dx-8);sit(a)});
+}
+
+/* ---------- ações ---------- */
+function nextTask(a){const p=a.demo.prox||[];if(!p.length)return a.atual;const t=p[a.pi%p.length];a.pi++;return t}
+function doneTask(a){if(a.st==='aprovacao'&&a.atDoor)return;a.ultima=a.atual;a.espera='Ver a entrega e liberar a próxima tarefa';setSt(a,'concluido');log(a,'terminou: '+a.atual);sendUp(a,'terminou e está na sua porta')}
+function askTask(a){a.espera=a.demo.pede;setSt(a,'aprovacao');log(a,'precisa de você: '+a.demo.pede);sendUp(a,'precisa da sua aprovação')}
+function approve(a){if(a.st==='aprovacao')a.ultima=a.atual;a.atual=nextTask(a);a.espera='Nada por enquanto';log(a,a.st==='aprovacao'?'foi aprovada e voltou para a mesa':'foi liberada e voltou para a mesa');
+ setSt(a,'trabalhando');backToDesk(a)}
+const helena=byId.helena;
+function redo(a){
+ if(a===helena){toast(a,'não pode mandar a si mesma refazer');return}
+ a.espera='Nada. Ela está refazendo';setSt(a,'erro');log(a,'Helena mandou refazer: '+a.atual);toast(a,'foi mandada refazer pela Helena');
+ backToDesk(a).then(()=>sleep(1800)).then(()=>{if(a.st!=='erro')return;a.atual='Refazendo: '+a.atual.replace(/^Refazendo: /,'');setSt(a,'trabalhando')});
+}
+let reviewing=false;
+function review(){
+ if(reviewing)return;reviewing=true;const h=helena;$('bRev').disabled=true;
+ if(h.atDoor)backToDesk(h);
+ const prev=h.atual;h.atual='Revisando as entregas do dia';h.espera='Nada por enquanto';setSt(h,'trabalhando');log(h,'começou a revisão do fim do dia');toast(h,'começou a revisão do fim do dia');
+ act(h,async()=>{stand(h);
+  for(const f of[2,1]){await walk(h,WAITX+jit());await ride(h,h.floor,f);log(h,'conferindo o '+FLOORN[f]);await walk(h,90);await sleep(500);}
+  await walk(h,WAITX+jit());await ride(h,h.floor,3);await walk(h,h.dx-8);sit(h);
+  const ok=A.filter(a=>a!==h&&(a.st==='concluido'||a.st==='trabalhando')).length,er=A.filter(a=>a.st==='erro').length,wt=queue.length;
+  h.ultima=`Boletim de agora: ${ok} em dia, ${er} com erro, ${wt} esperando você (contagem da simulação)`;h.atual=prev;
+  reviewing=false;$('bRev').disabled=false;askTask(h);
+ });
+}
+function pick(f){const v=$('who').value;if(v)return byId[v];const c=A.filter(f);return c.length?c[Math.floor(Math.random()*c.length)]:null}
+$('bDone').onclick=()=>{const a=pick(a=>!a.atDoor&&a.st!=='erro');a?doneTask(a):toast(null,'Todas já estão na sua porta')};
+$('bAsk').onclick=()=>{const a=pick(a=>!a.atDoor&&a.st!=='erro');a?askTask(a):toast(null,'Todas já estão na sua porta')};
+$('bRev').onclick=review;
+$('bRedo').onclick=()=>{const a=pick(a=>a!==helena&&(a.atDoor||a.st==='concluido'))||pick(a=>a!==helena);a&&redo(a)};
+$('bNext').onclick=()=>{const id=queue.find(id=>byId[id].atDoor)||queue[0];id?approve(byId[id]):toast(null,'Ninguém na fila agora')};
+$('who').innerHTML='<option value="">Escolher automaticamente</option>'+A.map(a=>`<option value="${a.id}">${esc(a.nome)}, ${esc(a.cargo)}</option>`).join('');
+
+/* ---------- interface ---------- */
+function toast(a,msg){const t=document.createElement('div');t.className='toast';
+ const tx=document.createElement('span');tx.textContent=a?`${a.nome} ${msg}`:msg;t.appendChild(tx);
+ if(a){const b=document.createElement('button');b.type='button';b.textContent='Ver';b.onclick=()=>{openPanel(a);t.remove()};t.appendChild(b)}
+ const box=$('toasts');box.prepend(t);while(box.children.length>3)box.lastChild.remove();setTimeout(()=>t.remove(),6500)}
+const logs=[];
+function log(a,m){logs.unshift([now(),a?a.nome:'',m]);logs.length=Math.min(logs.length,40);$('log').innerHTML=logs.map(([t,n,x])=>`<li><span>${t}</span><span><b>${esc(n)}</b> ${esc(x)}</span></li>`).join('')}
+function renderQueue(){
+ $('qc').textContent=queue.length?queue.length+' esperando':'';$('qe').hidden=queue.length>0;
+ $('queue').innerHTML=queue.map((id,i)=>{const a=byId[id];return `<li class="qi" data-id="${a.id}" tabindex="0"><span class="n">${i+1}</span><span><b><i class="dot d-${a.st}"></i> ${esc(a.nome)}</b><span>${esc(a.atDoor?a.espera:'subindo: '+a.espera)}</span></span><button type="button" data-ok="${a.id}">${a.st==='aprovacao'?'Aprovar':'Liberar'}</button></li>`}).join('')}
+$('queue').addEventListener('click',e=>{const ok=e.target.closest('[data-ok]');if(ok){e.stopPropagation();approve(byId[ok.dataset.ok]);return}const li=e.target.closest('.qi');li&&openPanel(byId[li.dataset.id])});
+$('queue').addEventListener('keydown',e=>{const li=e.target.closest('.qi');if(li&&e.target===li&&e.key==='Enter')openPanel(byId[li.dataset.id])});
+function renderTeam(){
+ $('team').innerHTML=[3,2,1].map(k=>`<div class="floor"><h3>${FLOORN[k]} <small>${k===3?'By, CEO':k===2?'Panobianco Marajoara, Nexo Companhia e Cuidado, Team MR, Real One e BySocial':'Prospecção, conteúdo e tráfego'}</small></h3><div class="cards">`+
+  A.filter(a=>a.andar===k).map(a=>`<button type="button" class="card" data-id="${a.id}"><span class="t"><i class="dot d-${a.st}"></i>${esc(a.nome)}</span><span class="c">${esc(a.cargo)}</span><span class="d">${esc(ST[a.st])}: ${esc(a.atual)}</span></button>`).join('')+'</div></div>').join('')}
+$('team').addEventListener('click',e=>{const c=e.target.closest('.card');c&&openPanel(byId[c.dataset.id])});
+function renderAll(){renderQueue();renderTeam();if(sel)fillPanel(sel);snap()}
+
+/* ---------- painel ---------- */
+const P=$('panel'),S=$('scrim');let lastFocus=null;
+function openPanel(a){const was=sel;sel=a;if(was)draw(was);draw(a);lastFocus=document.activeElement;fillPanel(a);P.classList.add('on');S.classList.add('on');P.focus()}
+function closePanel(){P.classList.remove('on');S.classList.remove('on');const a=sel;sel=null;if(a)draw(a);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+S.onclick=closePanel;addEventListener('keydown',e=>{if(e.key==='Escape'&&P.classList.contains('on'))closePanel()});
+function fillPanel(a){
+ const tg={claude:'funciona no Claude',conectado:'já conectado',externo:'precisa conectar'};
+ const open=P.querySelector('details[open]')?.dataset.k;
+ P.innerHTML=`<div class="ph"><svg viewBox="-20 -105 40 110" aria-hidden="true">${figure(a.look)}<g transform="translate(2,-92)">${bubble(a.st)}</g></svg>
+ <div><h2 id="pn">${esc(a.nome)}</h2><p>${esc(a.cargo)} · ${FLOORN[a.andar]}</p></div><button class="x" type="button" id="px" aria-label="Fechar">×</button></div>
+ <div class="pb">
+  <span class="chip"><i class="dot d-${a.st}"></i>${ST[a.st]}${a.atDoor?', na sua porta':queue.includes(a.id)?', subindo':''}</span>
+  <div class="fld"><h4>Tarefa atual</h4><p>${esc(a.atual)}</p></div>
+  <div class="fld"><h4>Última entrega</h4><p>${esc(a.ultima)}</p></div>
+  <div class="fld hi"><h4>O que está esperando de você</h4><p>${esc(a.espera)}</p></div>
+  <div class="btns" style="margin:0">
+   ${queue.includes(a.id)?`<button class="btn pri wide" type="button" data-a="ok">${a.st==='aprovacao'?'Aprovar e mandar de volta':'Liberar e mandar de volta'}</button>`:''}
+   <button class="btn" type="button" data-a="done"><i class="dot d-concluido"></i>Tarefa concluída</button>
+   <button class="btn" type="button" data-a="ask"><i class="dot d-aprovacao"></i>Preciso de aprovação</button>
+   ${a===helena?`<button class="btn wide" type="button" data-a="rev"><i class="dot d-trabalhando"></i>Gerente revisando</button>`:`<button class="btn wide" type="button" data-a="redo"><i class="dot d-erro"></i>Mandar refazer</button>`}
+  </div>
+  <div class="fld"><h4>Função</h4><p>${esc(a.tarefa)}</p></div>
+  <details data-k="r"><summary>O que recebe e o que entrega</summary><h4 style="margin:10px 0 4px">Recebe</h4><ul>${a.recebe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4 style="margin:10px 0 4px">Entrega</h4><ul>${a.entrega.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+  <details data-k="f"><summary>Ferramentas</summary><ul style="margin-top:8px">${a.ferramentas.map(f=>`<li>${esc(f.n)}<span class="tag t-${f.t}">${tg[f.t]}</span></li>`).join('')}</ul></details>
+  <details data-k="a"><summary>Quando para e pede sua aprovação</summary><ul style="margin-top:8px">${a.aprovacao.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+  <details data-k="p"><summary>Prompt do Projeto no Claude</summary><button class="btn" type="button" data-a="copy" style="margin-top:10px">Copiar prompt</button><pre>${esc(a.prompt)}</pre></details>
+ </div>`;
+ if(open)P.querySelector(`details[data-k="${open}"]`).open=true;
+ $('px').onclick=closePanel;
+}
+P.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!sel)return;const a=sel,k=b.dataset.a;
+ if(k==='ok')approve(a);else if(k==='done')doneTask(a);else if(k==='ask'){if(!(a.st==='aprovacao'&&queue.includes(a.id)))askTask(a)}else if(k==='redo')redo(a);else if(k==='rev')review();
+ else if(k==='copy'){navigator.clipboard?.writeText(a.prompt).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione o texto abaixo e copie'}).catch(()=>{});}});
+
+/* ---------- início ---------- */
+function snap(){window.claude?.hot?.snapshot?.(()=>({v:1,a:A.map(a=>[a.id,a.st,a.atual,a.ultima,a.espera,a.pi]),q:queue.slice()}))}
+function start(d){
+ if(d&&d.v===1){d.a.forEach(([id,st,at,ul,es,pi])=>{const a=byId[id];if(a)Object.assign(a,{st,atual:at,ultima:ul,espera:es,pi})});queue.length=0;(d.q||[]).forEach(id=>byId[id]&&queue.push(id))}
+ else A.filter(a=>a.st==='aprovacao'||a.st==='concluido').forEach(a=>queue.push(a.id));
+ queue.forEach((id,i)=>{const a=byId[id];a.sit=false;a.floor=3;a.y=FY[3];a.x=spotX(i);a.dir=-1;a.atDoor=true;lw.appendChild(a.g)});
+ A.forEach(draw);drawCar();renderAll();
+ log(null,'Escritório aberto. Simulação com tarefas de exemplo.');
+ queue.forEach(id=>log(byId[id],'está esperando na sua porta'));
+}
+const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
