@@ -146,6 +146,17 @@ select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line
 details{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 summary{cursor:pointer;font-weight:700;min-height:28px}
 pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background:var(--tint);padding:12px;border-radius:10px;max-height:340px;overflow:auto;margin:10px 0 0}
+.realtab{background:var(--tint)}
+.realtab h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.realtab>.in>p{color:var(--mut);margin:0 0 18px;max-width:80ch}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;font:14px/1.5 ui-monospace,Menlo,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;resize:vertical;tab-size:16}
+textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg{font-size:15px;margin-top:10px}.msg p{margin:0 0 4px}.msg ul{margin:0;padding-left:18px;color:var(--s-err)}
+#modo{position:absolute;left:12px;bottom:12px;background:var(--head);color:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #ffffff33}
+#modo.on{background:var(--teal)}
 </style>
 </head>
 <body>
@@ -153,7 +164,7 @@ pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background
  <div class="in">
   <div>
    <h1>Escritório <b>BySocial</b></h1>
-   <p>Dezesseis agentes em três andares. Quem termina leva primeiro para a Helena, a gerente. Ela aprova ou manda refazer, e só sobe até a sua porta o que só você pode decidir.</p>
+   <p>Dezesseis agentes em três andares. Quem termina leva primeiro para a Helena, a gerente. Ela aprova ou manda refazer. Quando não pode aprovar, manda a própria agente subir até a sua porta.</p>
   </div>
   <div class="legend" aria-label="Legenda de status">
    <span><i class="dot d-trabalhando"></i>Trabalhando</span>
@@ -183,6 +194,7 @@ pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background
     <g id="lCarF"></g>
    </svg>
    <div class="toasts" id="toasts" aria-live="polite"></div>
+   <a id="modo" href="#tabela"></a>
    <button id="alert" type="button" hidden></button>
   </div>
 
@@ -198,7 +210,7 @@ pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background
      <button class="btn" id="bRev" type="button">Gerente revisar</button>
      <button class="btn" id="bRedo" type="button">Mandar refazer</button>
     </div>
-    <p class="note">O caminho normal é a gerente: a Helena aprova, manda refazer ou escala para você. "Preciso da By" é o atalho para urgência. Sem escolher, o botão pega uma agente que está na mesa. Simulação: nada aqui lê ou envia mensagens de verdade.</p>
+    <p class="note">O caminho normal é a gerente: a Helena aprova, manda refazer ou manda a agente até você. "Preciso da By" é o atalho para urgência. Sem escolher, o botão pega uma agente que está na mesa. Simulação: nada aqui lê ou envia mensagens de verdade.</p>
    </section>
    <section class="box" aria-labelledby="hq">
     <h2 id="hq">Na sua porta <small id="qc"></small></h2>
@@ -214,6 +226,32 @@ pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background
  </div>
 </main>
 
+<section class="band realtab" id="tabela" aria-labelledby="htab">
+ <div class="in">
+  <h2 id="htab">Atualizar com a tabela real</h2>
+  <p>Cole aqui a tabela de tarefas: copiada do Google Sheets, do CSV ou das LINHAS DA TABELA que as agentes devolvem no fim de cada resposta. Status <b>esperando a By</b> faz a agente subir até a sua porta, <b>esperando a gerente</b> leva até a mesa da Helena, e o resto fica na mesa. Quando você aprova, a linha vira <b>aprovado</b> e ela desce.</p>
+  <div class="tgrid">
+   <div>
+    <label for="tabIn">Tabela colada (colunas: Agente, Tarefa, Cliente, Status, Entrega, Prazo, O que espera da By)</label>
+    <textarea id="tabIn" rows="10" spellcheck="false"></textarea>
+    <div class="row">
+     <button class="btn pri" id="bApply" type="button">Atualizar o escritório</button>
+     <button class="btn" id="bBase" type="button">Tabela inicial da rotina</button>
+     <button class="btn" id="bExemplo" type="button">Carregar exemplo</button>
+     <button class="btn" id="bSim" type="button">Voltar à simulação</button>
+    </div>
+    <div id="tabMsg" class="msg"></div>
+   </div>
+   <div>
+    <label for="tabOut">Tabela atualizada, com as suas aprovações (cole de volta na planilha)</label>
+    <textarea id="tabOut" rows="10" readonly spellcheck="false"></textarea>
+    <div class="row"><button class="btn" id="bCopy" type="button">Copiar tabela</button></div>
+    <p class="note">Status aceitos: trabalhando, esperando a gerente, esperando a By, aprovado, refazer, concluído, erro. A Helena nunca fica esperando a By: quem sobe é a agente da tarefa.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band team" aria-labelledby="ht">
  <div class="in">
   <h2 id="ht">A equipe</h2>
@@ -224,24 +262,25 @@ pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background
 
 <section class="band real" aria-labelledby="hr">
  <div class="in">
-  <h2 id="hr">O que é real e o que é visual</h2>
-  <p>Para não ter surpresa: este escritório mostra como o trabalho circula, mas as agentes trabalham de verdade dentro do Claude, uma por Projeto.</p>
+  <h2 id="hr">O que funciona, o que falta e o que é manual</h2>
+  <p>Sem surpresa: as agentes trabalham de verdade dentro do Claude, uma por Projeto. O escritório mostra o que a tabela diz, e a tabela é atualizada por você.</p>
   <div class="cols">
-   <div class="col"><h3>Só visual</h3><ul>
-    <li>Este escritório inteiro: bonequinhas, elevador, fila e status são simulação.</li>
-    <li>Os botões de simular não falam com nenhuma agente real.</li>
-    <li>Tarefas mostradas aqui são exemplos, não trabalho feito.</li></ul></div>
-   <div class="col c2"><h3>Funciona no Claude</h3><ul>
-    <li>Cada agente como Projeto, com o prompt dela: você manda o material e ela entrega o rascunho.</li>
-    <li>Busca na web para Lia e Duda.</li>
-    <li>Skills que você já tem: proposta BySocial (Vera), carrossel (Iris), Método Abelha (Rita).</li>
-    <li>Trello, Metricool, Google Drive e Canva já conectados na sua conta.</li></ul></div>
-   <div class="col c3"><h3>Precisa conectar</h3><ul>
-    <li>WhatsApp: não existe conector. Exportar a conversa ou montar uma automação.</li>
-    <li>Instagram: o conector existe, mas precisa autorizar.</li>
-    <li>Gerenciador de Anúncios da Meta: por enquanto prints ou CSV.</li>
-    <li>Biblioteca de Anúncios e perfis: Claude in Chrome.</li>
-    <li>Helena às 17h30: precisa de uma tarefa agendada.</li></ul></div>
+   <div class="col"><h3>Continua manual</h3><ul>
+    <li>Acionar cada agente no horário da rotina: um Projeto no Claude não acorda sozinho.</li>
+    <li>Copiar as linhas da tabela que as agentes devolvem e colar na planilha e aqui.</li>
+    <li>Exportar o WhatsApp para a Gabi e as campanhas para a Tina.</li>
+    <li>Enviar DMs, mensagens e respostas: sempre você.</li></ul></div>
+   <div class="col c2"><h3>Funciona só no Claude</h3><ul>
+    <li>As 16 agentes como Projetos, com entrada, saída, tom e momento de parar.</li>
+    <li>Este escritório seguindo a tabela colada, com fila e aprovação.</li>
+    <li>Busca na web e as skills de proposta, carrossel e Método Abelha.</li>
+    <li>Trello, Metricool, Google Drive e Canva já conectados.</li></ul></div>
+   <div class="col c3"><h3>Precisa de conexão externa</h3><ul>
+    <li>WhatsApp: não existe conector.</li>
+    <li>Instagram: conector existe, falta autorizar.</li>
+    <li>Gerenciador de Anúncios da Meta: sem conector.</li>
+    <li>Horários automáticos: tarefas agendadas.</li>
+    <li>Escritório lendo a planilha sozinho, sem colar: precisa ligar a página ao Google Sheets ou ao Trello.</li></ul></div>
   </div>
  </div>
 </section>
@@ -453,10 +492,10 @@ async function voltar(a){
  await sentar(a)}
 
 
-/* a Helena decide na mesa dela: aprova, manda refazer ou escala para a By */
+/* a Helena decide na mesa dela: aprova, manda refazer ou manda a agente até a By (ela mesma nunca vai) */
 function pickDec(){const r=Math.random();return r<.6?'ok':r<.8?'refazer':'by'}
 let deciding=false;
-setInterval(async()=>{if(deciding||reviewing)return;const h=helena;if(h.layer!=='seat'||h.estado!=='trabalhando')return;
+setInterval(async()=>{if(real||deciding||reviewing)return;const h=helena;if(h.layer!=='seat'||h.estado!=='trabalhando')return;
  const a=gq.map(id=>byId[id]).find(x=>x.estado==='esperando_gerente');if(!a)return;deciding=true;try{await decidir(a)}finally{deciding=false}},400);
 async function decidir(a){
  if(a.estado!=='esperando_gerente')return;
@@ -473,8 +512,8 @@ async function decidir(a){
   log(h,'mandou '+a.nome+' refazer: não passou no checklist');toast(h,'mandou '+a.nome+' refazer');setSt(a,'erro');
   act(a,async()=>{await voltar(a);await sleep(1600);a.atual='Refazendo: '+a.atual.replace(/^Refazendo: /,'');setSt(a,'trabalhando');a.pending=false;renderAll()})}
  else{
-  a.espera=a.demo.pede;h.ultima='Escalou para a By: '+a.nome;
-  log(h,'escalou '+a.nome+' para você: '+a.demo.pede);setSt(a,'aprovacao');queue.push(a.id);renderAll();
+  a.espera=a.demo.pede;h.ultima='Mandou '+a.nome+' até a By';
+  log(h,'não pode aprovar e mandou '+a.nome+' até você: '+a.demo.pede);toast(h,'mandou '+a.nome+' até você');setSt(a,'aprovacao');queue.push(a.id);renderAll();
   act(a,()=>irPorta(a))}
 }
 
@@ -482,7 +521,9 @@ async function decidir(a){
 function nextTask(a){const p=a.demo.prox||[];if(!p.length)return a.atual;const t=p[a.pi%p.length];a.pi++;return t}
 function chamar(a,tipo){
  if(a.pending){toast(a,a.atDoor?'já está na sua porta':'já está a caminho');return false}
+ if(a===helena&&tipo!=='ger'){toast(a,'não vai até a By. Quando não pode aprovar, ela manda a própria agente');return false}
  if(a===helena&&reviewing){toast(a,'está no meio da revisão');return false}
+ if(real){return marcarReal(a,tipo==='ger'?'esperando a gerente':'esperando a By')}
  a.pending=true;
  if(tipo==='ger'){if(a===helena){a.pending=false;toast(a,'é a própria gerente');return false}
   a.dec=a.forca||pickDec();a.forca=null;a.espera='Nada. A Helena está cuidando';setSt(a,'concluido');log(a,'levou para a Helena: '+a.atual);gq.push(a.id);renderAll();act(a,()=>subir(a,'ger'));return true}
@@ -490,12 +531,14 @@ function chamar(a,tipo){
  else{a.espera=a.demo.pede;setSt(a,'aprovacao');log(a,'precisa de você: '+a.demo.pede)}
  queue.push(a.id);renderAll();act(a,()=>subir(a));return true}
 function aprovar(a){
+ if(real){if(!a.atDoor&&!queue.includes(a.id)){toast(a,'não está esperando você');return}mudarLinhas(a,['esperando a By'],'aprovado');log(a,'foi aprovada por você e está descendo');aplicar(false);return}
  act(a,async()=>{if(!a.atDoor)return;
   if(a.st==='aprovacao')a.ultima=a.atual;a.atual=nextTask(a);a.espera='Nada por enquanto';
   log(a,'foi aprovada e está voltando para a mesa');leaveQueue(a);setSt(a,'trabalhando');
   await voltar(a);a.pending=false;renderAll()})}
 function refazer(a){
  if(a===helena){toast(a,'não manda a si mesma refazer');return}
+ if(real){if(!mudarLinhas(a,['esperando a By','esperando a gerente','trabalhando','concluído','aprovado'],'refazer','Nada. Ela está refazendo')){toast(a,'não tem tarefa na tabela');return}log(a,'foi mandada refazer');aplicar(false);return}
  log(a,'Helena mandou refazer: '+a.atual);toast(a,'foi mandada refazer pela Helena');
  act(a,async()=>{a.espera='Nada. Ela está refazendo';setSt(a,'erro');
   if(a.layer==='walk'){leaveQueue(a);await voltar(a)}
@@ -507,7 +550,6 @@ function revisar(){
  reviewing=true;$('bRev').disabled=true;
  act(h,async()=>{
   while(deciding)await sleep(200);
-  if(h.atDoor){leaveQueue(h);h.pending=false}
   const prev=h.atual;h.atual='Revisando as entregas do dia';setSt(h,'trabalhando');log(h,'começou a revisão do fim do dia');toast(h,'começou a revisão do fim do dia');
   if(h.layer==='seat')await levantar(h);
   for(const f of[2,1]){
@@ -518,12 +560,12 @@ function revisar(){
   }
   setEstado(h,'andando','voltando para cima');await walk(h,WAITX+jit());await ride(h,3);
   setEstado(h,'voltando');await sentar(h);
-  const ok=A.filter(a=>a!==h&&a.st!=='erro').length,er=A.filter(a=>a.st==='erro').length;
-  h.ultima=`Boletim de agora: ${ok} sem erro, ${er} com erro, ${queue.length} esperando você (contagem da simulação)`;h.atual=prev;
-  reviewing=false;$('bRev').disabled=false;log(h,'fechou o boletim: '+queue.length+' decisões em lote para você');toast(h,'fechou o boletim. '+(queue.length?queue.length+' decisões em lote para você':'Nada para você decidir'));renderAll()})}
+  const er=A.filter(a=>a.st==='erro').length;
+  h.ultima=`Boletim de agora: ${er} com erro, ${queue.length} na sua porta (contagem do escritório)`;h.atual=prev;
+  reviewing=false;$('bRev').disabled=false;log(h,'fechou o boletim do que resolveu sem você');toast(h,'fechou o boletim. '+(queue.length?queue.length+' agentes esperando na sua porta':'Ninguém precisa de você agora'));renderAll()})}
 
 /* ---------- botões ---------- */
-const sitting=a=>!a.pending&&a.layer==='seat'&&a.estado==='trabalhando'&&a.st!=='erro'&&!(a===helena&&reviewing);
+const sitting=a=>a!==helena&&!a.pending&&a.layer==='seat'&&a.estado==='trabalhando'&&a.st!=='erro'&&!(a===helena&&reviewing);
 function pickSitting(){const v=$('who').value;if(v)return byId[v];
  let c=A.filter(a=>sitting(a)&&a.andar<3);if(!c.length)c=A.filter(sitting);return c[Math.floor(Math.random()*c.length)]}
 $('bGer').onclick=()=>{const a=pickSitting();a?chamar(a,'ger'):toast(null,'Nenhuma agente livre na mesa agora')};
@@ -576,16 +618,19 @@ function fillPanel(a){
   <div class="fld hi"><h4>O que está esperando de você</h4><p>${esc(a.espera)}</p></div>
   <div class="btns" style="margin:0">
    <button class="btn pri wide" type="button" data-a="ger" ${a.pending||a===helena?'disabled':''}>Preciso da gerente</button>
-   <button class="btn" type="button" data-a="ask" ${a.pending?'disabled':''}>Preciso da By</button>
+   <button class="btn" type="button" data-a="ask" ${a.pending||a===helena?'disabled':''}>Preciso da By</button>
    <button class="btn" type="button" data-a="ok" ${a.atDoor?'':'disabled'}>Aprovar e voltar</button>
    <button class="btn" type="button" data-a="rev">Gerente revisar</button>
    <button class="btn" type="button" data-a="redo" ${a===helena?'disabled':''}>Mandar refazer</button>
   </div>
+  ${real?`<div class="fld"><h4>Tarefas na tabela</h4>${(a.linhas||[]).length?`<ul>${a.linhas.map(r=>`<li><b>${esc(r.status)}</b>: ${esc(r.tarefa)}${r.cliente?' · '+esc(r.cliente):''}${r.prazo?' · prazo '+esc(r.prazo):''}</li>`).join('')}</ul>`:'<p>Nenhuma linha dela na tabela colada.</p>'}</div>`:''}
   <div class="fld"><h4>Função</h4><p>${esc(a.tarefa)}</p></div>
+  <details data-k="d"><summary>Rotina diária</summary><ul style="margin-top:8px">${a.rotina.map(([h,t])=>`<li><b>${esc(h)}</b>: ${esc(t)}</li>`).join('')}</ul><h4 style="margin:10px 0 4px">O que você entrega para ela</h4><ul>${a.da_by.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4 style="margin:10px 0 4px">O que ela te devolve</h4><ul>${a.devolve.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+  <details data-k="t"><summary>Tom de voz e momento de parar</summary><p style="margin:8px 0 0">${esc(a.tom)}</p><p style="margin:8px 0 0"><b>Para quando:</b> ${esc(a.parada)}</p></details>
   <details data-k="r"><summary>O que recebe e o que entrega</summary><h4 style="margin:10px 0 4px">Recebe</h4><ul>${a.recebe.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4 style="margin:10px 0 4px">Entrega</h4><ul>${a.entrega.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
   <details data-k="f"><summary>Ferramentas</summary><ul style="margin-top:8px">${a.ferramentas.map(f=>`<li>${esc(f.n)}<span class="tag t-${f.t}">${tg[f.t]}</span></li>`).join('')}</ul></details>
   ${a.gerente.length?`<details data-k="g"><summary>O que a Helena resolve</summary><ul style="margin-top:8px">${a.gerente.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
-  <details data-k="a"><summary>${a===helena?'Quando ela escala para você':'O que só você decide'}</summary><ul style="margin-top:8px">${a.aprovacao.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+  <details data-k="a"><summary>${a===helena?'Quando ela manda a agente até você':'O que só você decide'}</summary><ul style="margin-top:8px">${a.aprovacao.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
   <details data-k="p"><summary>Prompt do Projeto no Claude</summary><button class="btn" type="button" data-a="copy" style="margin-top:10px">Copiar prompt</button><pre>${esc(a.prompt)}</pre></details>
  </div>`;
  if(open)P.querySelector(`details[data-k="${open}"]`).open=true;
@@ -594,18 +639,104 @@ P.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!sel|
  if(k==='ger')chamar(a,'ger');else if(k==='ask')chamar(a,'ask');else if(k==='ok')aprovar(a);else if(k==='redo')refazer(a);else if(k==='rev')revisar();
  else if(k==='copy'){try{navigator.clipboard.writeText(a.prompt).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Selecione o texto abaixo e copie'})}catch(x){b.textContent='Selecione o texto abaixo e copie'}}});
 
+
+/* ---------- modo real: o escritório segue a tabela colada ---------- */
+const TAB0=/*__TABELA__*/'';
+const COLS=['Agente','Tarefa','Cliente','Status','Entrega','Prazo','O que espera da By'];
+const VALID=['trabalhando','esperando a gerente','esperando a By','aprovado','refazer','concluído','erro'];
+let real=false,rows=[],appliedAt='';
+const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function statusOf(x){const n=norm(x);if(!n)return null;
+ if(/esperando.*(by|aprova|voce|ceo)/.test(n))return 'esperando a By';
+ if(/esperando.*(gerente|helena)/.test(n))return 'esperando a gerente';
+ if(/^aprovad/.test(n))return 'aprovado';if(/refaz/.test(n))return 'refazer';
+ if(/^conclu|^feito|^pronto/.test(n))return 'concluído';if(/^erro|travad/.test(n))return 'erro';
+ if(/^trabalh|^fazendo|^em andamento/.test(n))return 'trabalhando';return null}
+function splitLine(l){
+ let d='\t';if(!l.includes('\t'))d=l.includes('|')?'|':l.includes(';')?';':',';
+ if(d==='|'){let c=l.split('|');if(!c[0].trim())c.shift();if(c.length&&!c[c.length-1].trim())c.pop();return c.map(x=>x.trim())}
+ const out=[];let cur='',q=false;
+ for(let i=0;i<l.length;i++){const ch=l[i];
+  if(q){if(ch==='"'&&l[i+1]==='"'){cur+='"';i++}else if(ch==='"')q=false;else cur+=ch}
+  else if(ch==='"')q=true;else if(ch===d){out.push(cur.trim());cur=''}else cur+=ch}
+ out.push(cur.trim());return out}
+function parseTable(txt){
+ const warn=[],out=[];
+ const lines=String(txt).split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!/^```/.test(l)&&!/^\|?\s*:?-{3,}/.test(l)&&!/^linha da tabela/i.test(l));
+ let idx={agente:0,tarefa:1,cliente:2,status:3,entrega:4,prazo:5,espera:6};
+ lines.forEach((l,n)=>{const c=splitLine(l);
+  const h=c.map(norm);
+  if(h.includes('agente')&&h.includes('status')){idx={agente:h.indexOf('agente'),tarefa:h.indexOf('tarefa'),cliente:h.indexOf('cliente'),status:h.indexOf('status'),entrega:h.indexOf('entrega'),prazo:h.indexOf('prazo'),espera:h.findIndex(x=>x.includes('espera'))};return}
+  if(c.length<4){warn.push(`Linha ${n+1} ignorada: tem menos de 4 colunas`);return}
+  const g=k=>idx[k]>=0?(c[idx[k]]||''):'';
+  const an=norm(g('agente'));const a=A.find(x=>norm(x.nome)===an)||A.find(x=>an&&an.startsWith(norm(x.nome)));
+  if(!a){warn.push(`Linha ${n+1}: agente "${g('agente')}" não existe no escritório`);return}
+  let st=statusOf(g('status'));if(!st){warn.push(`Linha ${n+1} (${a.nome}): status "${g('status')}" não reconhecido, usei trabalhando`);st='trabalhando'}
+  if(a===helena&&st==='esperando a By'){warn.push(`Linha ${n+1}: a Helena não vai até a By. Coloque "esperando a By" na linha da agente que precisa de você`);st='trabalhando'}
+  out.push({agente:a.nome,id:a.id,tarefa:g('tarefa'),cliente:g('cliente'),status:st,entrega:g('entrega'),prazo:g('prazo'),espera:g('espera')})});
+ if(!out.length&&!warn.length)warn.push('Nada para ler. Cole as linhas da tabela com as colunas '+COLS.join(', '));
+ return {out,warn}}
+const PRI=['esperando a By','erro','refazer','esperando a gerente','trabalhando','concluído','aprovado'];
+function aplicar(log1){
+ A.forEach(a=>{a.linhas=rows.filter(r=>r.id===a.id);
+  const top=a.linhas.slice().sort((p,q)=>PRI.indexOf(p.status)-PRI.indexOf(q.status))[0];
+  let st='trabalhando',alvo='mesa';
+  if(top){({'esperando a By':()=>{st='aprovacao';alvo='porta'},'esperando a gerente':()=>{st='concluido';alvo='gerente'},erro:()=>{st='erro'},refazer:()=>{st='erro'},'concluído':()=>{st='concluido'}}[top.status]||(()=>{}))()}
+  const f={st,atual:top?top.tarefa+(top.cliente?' · '+top.cliente:'')+(top.prazo?' · prazo '+top.prazo:''):'Sem tarefa na tabela',
+   ultima:top&&top.entrega?top.entrega:'Sem entrega registrada na tabela',espera:top&&top.status==='esperando a By'?(top.espera||'[confirmar] o que ela precisa de você'):top&&top.status==='refazer'?'Nada. Ela está refazendo':'Nada por enquanto'};
+  reconcile(a,alvo,f)});
+ salvar();renderAll();if(log1)log(null,`Tabela aplicada: ${rows.length} tarefas`)}
+function reconcile(a,alvo,f){
+ Object.assign(a,f);draw(a);
+ act(a,async()=>{
+  Object.assign(a,f);
+  const onde=queue.includes(a.id)?'porta':gq.includes(a.id)?'gerente':a.layer==='seat'?'mesa':'andando';
+  if(onde===alvo){draw(a);renderAll();return}
+  if(alvo==='mesa'){leaveQueue(a);if(a.layer==='walk')await voltar(a);a.pending=false;Object.assign(a,f);draw(a);renderAll();return}
+  if(alvo==='porta'){leaveG(a);if(!queue.includes(a.id))queue.push(a.id);a.pending=true;renderAll();
+   if(a.layer==='seat')await subir(a,'by');else await irPorta(a);return}
+  const i=queue.indexOf(a.id);if(i>=0){queue.splice(i,1);a.atDoor=false;relayout()}
+  if(!gq.includes(a.id))gq.push(a.id);a.pending=true;renderAll();
+  if(a.layer==='seat')await subir(a,'ger');else await irGerente(a)})}
+function mudarLinhas(a,de,para,espera){let n=0;rows.forEach(r=>{if(r.id===a.id&&de.includes(r.status)){r.status=para;if(espera!==undefined)r.espera=espera;n++}});return n}
+function marcarReal(a,st){
+ let r=rows.find(x=>x.id===a.id&&!['aprovado','concluído'].includes(x.status));
+ if(!r){r={agente:a.nome,id:a.id,tarefa:a.atual.split(' · ')[0],cliente:'',status:st,entrega:'',prazo:'[confirmar]',espera:''};rows.push(r)}
+ r.status=st;if(st==='esperando a By'&&!r.espera)r.espera='[confirmar] o que ela precisa de você';
+ log(a,'mudou na tabela para '+st);aplicar(false);return true}
+function tsv(){const c=x=>String(x??'').replace(/[\t\r\n]+/g,' ');return COLS.join('\t')+'\n'+rows.map(r=>[r.agente,r.tarefa,r.cliente,r.status,r.entrega,r.prazo,r.espera].map(c).join('\t')).join('\n')}
+function salvar(){$('tabOut').value=tsv();try{localStorage.setItem('bysocial-tabela-v1',$('tabOut').value)}catch(e){}
+ $('modo').textContent=real?`Modo real: seguindo a tabela aplicada às ${appliedAt}`:'Simulação com tarefas de exemplo';$('modo').classList.toggle('on',real)}
+$('bApply').onclick=()=>{const {out,warn}=parseTable($('tabIn').value);
+ $('tabMsg').innerHTML=(out.length?`<p><b>${out.length} tarefas lidas</b> de ${new Set(out.map(r=>r.id)).size} agentes. ${out.filter(r=>r.status==='esperando a By').length} esperando você.</p>`:'')+(warn.length?`<ul>${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'');
+ if(!out.length)return;rows=out;real=true;appliedAt=now();
+ gq.slice().forEach(id=>byId[id].dec=null);aplicar(true);
+ document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'})};
+$('bExemplo').onclick=()=>{$('tabIn').value=EXEMPLO;$('tabMsg').innerHTML='<p>Exemplo carregado. Clique em Atualizar o escritório.</p>'};
+$('bBase').onclick=()=>{$('tabIn').value=TAB0;$('tabMsg').innerHTML='<p>Tabela inicial da rotina carregada. Atualize os status e clique em Atualizar o escritório.</p>'};
+$('bSim').onclick=()=>{if(!real)return;real=false;rows=[];A.forEach(a=>{a.linhas=[];reconcile(a,'mesa',{st:a.demo.st==='erro'?'erro':'trabalhando',atual:a.demo.atual,ultima:a.demo.ultima,espera:'Nada por enquanto'})});salvar();renderAll();log(null,'Voltou para a simulação')};
+$('bCopy').onclick=e=>{const b=e.currentTarget;try{navigator.clipboard.writeText($('tabOut').value).then(()=>{b.textContent='Copiada'},()=>{$('tabOut').select();b.textContent='Selecione e copie'})}catch(x){$('tabOut').select()}};
+const EXEMPLO=['Agente\tTarefa\tCliente\tStatus\tEntrega\tPrazo\tO que espera da By',
+ 'Bela\tDMs para leads de Orlando e Lisboa\tBySocial\tesperando a By\tTrês DMs no card do Trello\t17:45\tAprovar as DMs antes de você enviar',
+ 'Maya\tRascunhos da semana no Metricool\tTodos\tesperando a By\tRascunhos para revisão no Metricool\t17:45\tLiberar a publicação',
+ 'Clara\tRoteiros com os bastidores novos\tPanobianco Marajoara\tesperando a gerente\tDois roteiros de Reels\t11:00\t',
+ 'Sofia\tTriagem de comentários\tTodos\terro\t\t09:00\t',
+ 'Lia\tLista de leads do dia\tBySocial\ttrabalhando\t\t10:30\t',
+ 'Helena\tRodadas de conferência e boletim\tTodos\ttrabalhando\t\t17:30\t'].join('\n');
+try{const sv=localStorage.getItem('bysocial-tabela-v1');$('tabIn').value=sv||TAB0;if(sv)$('tabMsg').innerHTML='<p>A última tabela usada neste navegador está no campo. Clique em Atualizar o escritório para seguir com ela.</p>'}catch(e){$('tabIn').value=TAB0}
+
 /* ---------- início: movimento desde o primeiro segundo ---------- */
-A.forEach(draw);drawCar();renderAll();
+A.forEach(draw);drawCar();renderAll();salvar();
 log(null,'Escritório aberto. Simulação com tarefas de exemplo.');
 byId.bela.forca='by';byId.maya.forca='ok';byId.sofia.forca='refazer';
-setTimeout(()=>chamar(byId.bela,'ger'),700);
-setTimeout(()=>chamar(byId.maya,'ger'),4200);
+setTimeout(()=>{if(!real)chamar(byId.bela,'ger')},700);
+setTimeout(()=>{if(!real)chamar(byId.maya,'ger')},4200);
 function ambiente(){
- const livres=A.filter(a=>sitting(a)&&a!==helena&&a.andar<3);
- if(queue.length<4&&gq.length<3&&livres.length){const a=livres[Math.floor(Math.random()*livres.length)];chamar(a,Math.random()<.9?'ger':'ask')}
+ const livres=A.filter(a=>sitting(a)&&a.andar<3);
+ if(!real&&queue.length<4&&gq.length<3&&livres.length){const a=livres[Math.floor(Math.random()*livres.length)];chamar(a,Math.random()<.9?'ger':'ask')}
  setTimeout(ambiente,9000+Math.random()*6000)}
 setTimeout(ambiente,11000);
-window.escritorio={gq:()=>gq.slice(),st:id=>byId[id].st,estado:id=>byId[id].estado,pos:id=>[byId[id].x,byId[id].y],fila:()=>queue.slice()};
+window.escritorio={rows:()=>rows,gq:()=>gq.slice(),st:id=>byId[id].st,estado:id=>byId[id].estado,pos:id=>[byId[id].x,byId[id].y],fila:()=>queue.slice()};
 }
 </script>
 </body>

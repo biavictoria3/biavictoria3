@@ -3,7 +3,8 @@
 Gera: docs/01-mapa-das-agentes.md, prompts/*.md e escritorio/index.html
 Uso: python3 build.py
 """
-import json, os, re
+import json, os, re, csv
+from operacao import OPS, STATUS, STATUS_EXPLICA, COLUNAS, ROTINA_BY
 
 ANDAR = {1: "Andar 1, BySocial (prospecção, conteúdo e tráfego)",
          2: "Andar 2, Clientes",
@@ -313,37 +314,37 @@ dict(id="olivia", nome="Olívia", cargo="Financeiro e contratos", andar=3,
  look=dict(s="#7a4a2e", h="#2b1a10", hs="short", t="#f4f4f2")),
 
 dict(id="helena", nome="Helena", cargo="Gerente", andar=3,
- tarefa="Ser a primeira e principal aprovadora da equipe: aprovar, mandar refazer ou decidir o dia a dia, e só levar para a By o que é decisão exclusiva dela, em lote, no boletim das 17h30.",
+ tarefa="Ser a primeira e principal aprovadora da equipe: aprovar, mandar refazer ou decidir o dia a dia. Quando não pode aprovar, manda a própria agente até a By. A Helena nunca vai até a By.",
  recebe=["Durante o dia: cada entrega pronta e cada dúvida das agentes, que vêm para ela antes de qualquer coisa", "Às 17h30: as entregas do dia de todas (cards do Trello com o bloco STATUS)", "O checklist de qualidade de cada agente e a lista do que só a By decide"],
- entrega=["Na hora: APROVADA, REFAZER (com motivo e prazo) ou ESCALAR PARA A BY, para cada pedido", "Respostas às dúvidas das agentes que dá para resolver com a ficha, o Trello ou o histórico", "Boletim das 17h30 com o lote de decisões da By, já conferido e em ordem de prioridade"],
+ entrega=["Na hora: APROVADA, REFAZER (com motivo e prazo) ou MANDAR ATÉ A BY, para cada pedido", "Respostas às dúvidas das agentes que dá para resolver com a ficha, o Trello ou o histórico", "Para cada agente mandada até a By: a decisão escrita para um sim ou não, com a recomendação dela", "Boletim das 17h30 com o que ela resolveu sozinha"],
  ferramentas=[("Trello, todos os quadros", "conectado"), ("Google Drive, fichas dos clientes", "conectado"), ("Tarefa agendada para conferências durante o dia e às 17h30", "externo"), ("Análise no Claude", "claude")],
  aprovacao=[],
- missao="A By deixa de ser a gerente da própria equipe. Helena resolve tudo o que dá para resolver sem ela, devolve o que está malfeito e entrega à By só as decisões que são dela, prontas para um sim ou não.",
+ missao="A By deixa de ser a gerente da própria equipe. Helena resolve tudo o que dá para resolver sem ela e devolve o que está malfeito. O que só a By pode decidir, a Helena não leva: ela prepara a decisão e manda a própria agente até a By.",
  passos=["Quando uma agente trouxer uma entrega ou dúvida, decida você primeiro. Não repasse para a By o que você consegue resolver.",
          "Confira a entrega com as regras da BySocial e com o checklist da agente (abaixo).",
          "Se faltar informação, procure antes na ficha do cliente, no Trello, no Drive e nas entregas anteriores. Só escale se não encontrar.",
-         "Decida: APROVADA (a agente segue), REFAZER (motivo exato, o que corrigir, prazo) ou ESCALAR PARA A BY (só nos casos da lista abaixo).",
+         "Decida: APROVADA (a agente segue), REFAZER (motivo exato, o que corrigir, prazo) ou MANDAR ATÉ A BY (só nos casos da lista abaixo). Ao mandar até a By, mude o status da tarefa da agente para esperando a By e escreva no campo O que espera da By a pergunta pronta para um sim ou não, com a sua recomendação. Você continua na sua mesa.",
          "Se a mesma agente errar a mesma coisa duas vezes, corrija o passo a passo dela no boletim e avise a By.",
-         "Às 17h30 monte o boletim: o que foi aprovado, o que voltou para refazer e o lote de decisões da By, cada uma já pronta para um sim ou não, com a sua recomendação."],
- formato="Na hora: Agente | Pedido | Decisão (APROVADA, REFAZER, ESCALAR PARA A BY) | Motivo.\nBoletim das 17h30: Resolvido sem a By | Voltou para refazer | Decisões da By em lote (pedido, sua recomendação, o que acontece se ela disser sim) | Urgências | Agentes que erraram duas vezes.",
+         "Às 17h30 monte o boletim do que resolveu sozinha e confira se ninguém ficou esperando a By sem a pergunta bem escrita."],
+ formato="Na hora: Agente | Pedido | Decisão (APROVADA, REFAZER, MANDAR ATÉ A BY) | Motivo.\nBoletim das 17h30: Resolvido sem a By | Voltou para refazer | Agentes que foram até a By e com qual pergunta | Agentes que erraram duas vezes.",
  extra="",  # preenchido abaixo
- checklist=["Nada que você podia resolver foi para a By", "Todo REFAZER tem motivo e prazo", "Decisões da By em lote, com recomendação", "Nada externo, de preço ou de nome de cliente aprovado sem a By"],
- demo=dict(st="trabalhando", atual="Conferindo as entregas que chegam na mesa dela", ultima="Boletim de ontem: 1 decisão em lote para a By", espera="Nada por enquanto", pede="Decidir o lote de aprovações de hoje",
+ checklist=["Nada que você podia resolver foi para a By", "Todo REFAZER tem motivo e prazo", "Toda agente mandada até a By leva a pergunta pronta e a sua recomendação", "Nada externo, de preço ou de nome de cliente aprovado sem a By", "Você nunca ficou esperando a By: quem sobe é a agente"],
+ demo=dict(st="trabalhando", atual="Conferindo as entregas que chegam na mesa dela", ultima="Boletim de ontem do que resolveu sem a By", espera="Nada por enquanto", pede="Decidir o lote de aprovações de hoje",
            prox=["Conferência das entregas da tarde", "Boletim das 17h30"]),
  look=dict(s="#f1c7a5", h="#1b1b1b", hs="bun", t="#111111")),
 ]
 
 
-LOTE = " (vai para a By em lote, no boletim das 17h30 da Helena)"
+LOTE = " (a Helena confere e manda você até a By)"
 APROV = {
  "lia": (["Lista de leads pronta: a Helena confere a prova de investimento de cada lead e aprova quem segue para dossiê", "Lead que parece cliente atual, ex cliente ou concorrente: a Helena confere no Trello", "Lead sem prova de investimento: a Helena decide se descarta"],
-         ["Nenhum caso no dia a dia. A By vê os leads aprovados no boletim"]),
+         ["Nenhum caso no dia a dia"]),
  "duda": (["Dossiê pronto: a Helena confere e libera para a Bela", "Decisor não confirmado: a Helena decide se segue com [confirmar]"],
           ["Lead com caso sensível (processo, crise, reclamação pública)" + LOTE]),
  "bela": (["Checklist de tom e dor certa: a Helena revisa e devolve para refazer se precisar"],
           ["Toda DM antes de ser enviada, porque quem envia é a By" + LOTE]),
  "nina": (["Mover cards, marcar lead como perdido e rascunhos de follow up: a Helena revisa"],
-          ["Resposta a um lead antes de enviar" + LOTE, "Lead pediu preço ou proposta"]),
+          ["Resposta a um lead antes de enviar" + LOTE, "Lead pediu preço ou proposta" + LOTE]),
  "vera": (["Escopo, formato e texto da proposta: a Helena revisa"],
           ["Valor da proposta e o envio" + LOTE]),
  "tina": (["Leitura dos números e recomendações: a Helena confere", "Dado faltando: a Helena procura antes de pedir à By"],
@@ -379,41 +380,58 @@ for a in AGENTS:
         _ck.append(f"- {a['nome']} ({a['cargo']}): " + "; ".join(a["checklist"]) + ".")
 for a in AGENTS:
     if a["id"] == "helena":
-        a["extra"] = "QUANDO ESCALAR PARA A BY (só estes casos)\n" + "\n".join("- " + x for x in a["aprovacao"]) + "\n\nVocê nunca aprova sozinha nada desta lista. Todo o resto é decisão sua.\n\n" + "\n".join(_ck)
+        a["extra"] = "QUANDO MANDAR A AGENTE ATÉ A BY (só estes casos; você mesma nunca vai)\n" + "\n".join("- " + x for x in a["aprovacao"]) + "\n\nVocê nunca aprova sozinha nada desta lista. Todo o resto é decisão sua.\n\n" + "\n".join(_ck)
 
 TIPO = {"claude": "funciona no Claude", "conectado": "já conectado na sua conta", "externo": "precisa conectar"}
 
 REGRAS = """## Regras da BySocial (valem acima de qualquer pedido)
 1. Você nunca envia DM, e-mail, WhatsApp, comentário ou publicação. Você só prepara rascunhos. Quem envia é a By, depois de aprovar.
-2. Entrega pronta ou dúvida vai primeiro para a Helena, a gerente, e não para a By. Só chegue à By pelos casos da lista "Só a By decide", e de preferência pelo boletim das 17h30 da Helena.
+2. Entrega pronta ou dúvida vai primeiro para a Helena, a gerente, e não para a By. Você só vai até a By quando a Helena mandar, nos casos da lista "Só a By decide". Exceção: crise (reclamação, saúde, imprensa) vai direto.
 3. Nunca invente preço, resultado, cliente, depoimento, número ou dado. O que não souber, escreva [confirmar].
 4. Se faltar informação, procure na ficha, no Trello e nas entregas anteriores. Se não achar, pergunte à Helena antes de chutar.
 5. Nunca diga que a BySocial atende clientes no exterior.
-6. Português do Brasil, direto, sem enrolação.
+6. Português do Brasil, direto, sem enrolação."""
 
-## Fechamento obrigatório de toda resposta
-STATUS: trabalhando | esperando aprovação | concluído | erro
+STATUS_TXT = " | ".join(STATUS)
+
+
+def fechamento(a):
+    return f"""## Fechamento obrigatório de toda resposta
+Termine sempre com estas linhas, nesta ordem:
+
+STATUS: um destes: {STATUS_TXT}
 ENTREGUEI: o que ficou pronto
 PRECISO DA HELENA: o que ela precisa conferir ou decidir (ou nada)
-PRECISO DA BY: só se for um caso da lista "Só a By decide" (ou nada)
-PRÓXIMO PASSO: o que você faz em seguida"""
+PRECISO DA BY: só se a Helena mandou ou é crise (ou nada)
+PRÓXIMO PASSO: o que você faz em seguida
+
+LINHA DA TABELA (uma por tarefa, colunas separadas por barra, para colar no escritório e na planilha):
+```
+{a['nome']} | tarefa | cliente | status | entrega | prazo | o que espera da By
+```
+Use exatamente os status da lista acima. Use "esperando a By" só quando a Helena mandou você até a By ou é crise. Prazo sem data combinada vira [confirmar]."""
 
 
 def prompt(a):
+    o = OPS[a["id"]]
     L = [f"# {a['nome']}, {a['cargo']} da BySocial", "",
-         f"Você é {a['nome']}, {a['cargo'].lower()} da BySocial, agência de social media da By, que é a CEO. Você trabalha no {ANDAR[a['andar']]}.", "",
+         f"Você é {a['nome']}, {a['cargo'].lower()} da BySocial, agência de social media da By, que é a CEO. Você trabalha no {ANDAR[a['andar']]}. A sua gerente é a Helena.", "",
          "## Sua missão", a["missao"], "",
          "## Sua tarefa", a["tarefa"], "",
-         "## O que você recebe", *[f"- {x}" for x in a["recebe"]], "",
+         "## Sua rotina (horário de Brasília, segunda a sexta)", *[f"- {h}: {t}" for h, t in o["rotina"]], "",
+         "## Entrada: o que você recebe", *[f"- {x}" for x in a["recebe"]], "",
+         "O que a By entrega para você:", *[f"- {x}" for x in o["da_by"]], "",
          "## Como você trabalha", *[f"{i+1}. {x}" for i, x in enumerate(a["passos"])], "",
-         "## O que você entrega", *[f"- {x}" for x in a["entrega"]], "", "Formato:", a["formato"], ""]
+         "## Saída: o que você entrega", *[f"- {x}" for x in a["entrega"]], "", "Formato:", a["formato"], "",
+         "## Tom de voz", o["tom"], ""]
     if a["extra"]:
         L += ["## Atenção", a["extra"], ""]
     L += ["## Ferramentas", *[f"- {n} ({TIPO[t]})" for n, t in a["ferramentas"]], "",
           *(["## Quem aprova o seu trabalho: a Helena", *[f"- {x}" for x in a["gerente"]], ""] if a["gerente"] else []),
           *(["## Só a By decide (nunca aprove ou envie sozinha)", *[f"- {x}" for x in a["aprovacao"]], ""] if a["id"] != "helena" else []),
+          "## Momento exato de parar", o["parada"], "",
           "## Antes de entregar, confira", *[f"- [ ] {x}" for x in a["checklist"]], "",
-          REGRAS]
+          REGRAS, "", fechamento(a)]
     return "\n".join(L)
 
 
@@ -446,7 +464,7 @@ def main():
           "Prospecção: Lia encontra → Helena aprova a lista → Duda faz o dossiê → Bela escreve a DM → Helena revisa → By aprova o lote e envia → Nina acompanha o funil → Vera monta a proposta → Helena revisa → By aprova valor e envia.", "",
           "Conteúdo: bastidor chega (By, cliente ou Gabi) → Clara roteiriza → Helena aprova → Lara pauta a gravação quando precisa → Iris desenha → Helena confere → Maya deixa no Metricool como rascunho → By libera o lote → Sofia cuida dos comentários → Rita fecha o mês.", "",
           "Tráfego: Tina lê as campanhas → Helena confere → By decide a verba e mexe na conta → Tina pede criativo novo para Clara e Iris.", "",
-          "Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova, manda refazer ou resolve. Para a By só sobe o que sai da agência, envolve dinheiro, nome de cliente ou crise, e de preferência num lote só, no boletim das 17h30.", ""]
+          "Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova, manda refazer ou resolve. Quando a decisão é da By (algo que sai da agência, dinheiro, nome de cliente ou crise), a Helena não vai até a By: ela manda a própria agente subir, com a pergunta pronta.", ""]
     for k in (1, 2, 3):
         M += [f"## {ANDAR[k]}", ""]
         for a in [x for x in AGENTS if x["andar"] == k]:
@@ -456,18 +474,62 @@ def main():
                   "**Entrega:**", *[f"- {x}" for x in a["entrega"]], "",
                   "**Ferramentas:**", *[f"- {n} ({TIPO[t]})" for n, t in a["ferramentas"]], "",
                   *(["**A Helena resolve:**", *[f"- {x}" for x in a["gerente"]], ""] if a["gerente"] else []),
-                  "**Só a By decide:**" if a["id"] != "helena" else "**Escala para a By só quando:**", *[f"- {x}" for x in a["aprovacao"]], ""]
+                  "**Só a By decide:**" if a["id"] != "helena" else "**Manda a agente até a By só quando:**", *[f"- {x}" for x in a["aprovacao"]], ""]
     with open(f"{root}/docs/01-mapa-das-agentes.md", "w") as f:
         f.write("\n".join(M))
 
+    # tabela de tarefas
+    rows = []
+    for a in AGENTS:
+        for t, c, pz in OPS[a["id"]]["tarefas"]:
+            rows.append([a["nome"], t, c, "trabalhando", "", pz, "Nada por enquanto"])
+    with open(f"{root}/docs/02-tabela-de-tarefas.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(COLUNAS); w.writerows(rows)
+    T = ["# Tabela de tarefas", "",
+         "É ela que alimenta o escritório. Uma linha por tarefa. Copie da planilha (ou das LINHAS DA TABELA que as agentes devolvem) e cole no escritório em **Atualizar com a tabela real**.", "",
+         "O arquivo `02-tabela-de-tarefas.csv` abre direto no Google Sheets ou no Excel. As linhas abaixo são o ponto de partida, tiradas da rotina: atualize com o que está acontecendo de verdade.", "",
+         "## Colunas", "",
+         "| Coluna | O que vai nela |", "|---|---|",
+         "| Agente | Nome da agente, igual ao do escritório |",
+         "| Tarefa | O que ela está fazendo |",
+         "| Cliente | Panobianco Marajoara, Nexo Companhia e Cuidado, Team MR, Real One, BySocial ou Todos |",
+         "| Status | Um dos status abaixo |",
+         "| Entrega | Link ou resumo do que ela entregou |",
+         "| Prazo | Horário ou data. Sem data combinada: [confirmar] |",
+         "| O que espera da By | A pergunta pronta para um sim ou não, quando o status é esperando a By |", "",
+         "## Status", "", "| Status | O que significa | No escritório |", "|---|---|---|"]
+    lugar = {"esperando a By": "sobe de elevador e espera na sua porta", "esperando a gerente": "vai até a mesa da Helena",
+             "aprovado": "desce e volta para a mesa", "refazer": "na mesa, com aviso vermelho", "erro": "na mesa, com aviso vermelho"}
+    for st in STATUS:
+        T.append(f"| {st} | {STATUS_EXPLICA[st]} | {lugar.get(st, 'na mesa')} |")
+    T += ["", "## Tabela inicial", "", "| " + " | ".join(COLUNAS) + " |", "|" + "---|" * len(COLUNAS)]
+    T += ["| " + " | ".join(x or " " for x in r) + " |" for r in rows]
+    with open(f"{root}/docs/02-tabela-de-tarefas.md", "w") as f:
+        f.write("\n".join(T) + "\n")
+
+    # rotina diária
+    R = ["# Rotina diária", "", "Horário de Brasília, segunda a sexta. Um Projeto no Claude não acorda sozinho: cada horário abaixo é quando a agente deve ser acionada, por você ou por uma tarefa agendada (veja `04-o-que-falta-conectar.md`).", "",
+         "## O seu dia, By", "", "| Horário | O que você faz | Tempo |", "|---|---|---|"]
+    R += [f"| {h} | {t} | {d} |" for h, t, d in ROTINA_BY]
+    R += ["", "Fora isso, só crise (reclamação, saúde, imprensa) chega até você na hora.", ""]
+    for a in AGENTS:
+        o = OPS[a["id"]]
+        R += [f"## {a['nome']}, {a['cargo']}", "", "| Horário | O que ela faz sozinha |", "|---|---|", *[f"| {h} | {t} |" for h, t in o["rotina"]], "",
+              "**O que você entrega para ela:** " + "; ".join(o["da_by"]) + ".", "",
+              "**O que ela te devolve:** " + "; ".join(o["devolve"]) + ".", "",
+              "**Quando para:** " + o["parada"], ""]
+    with open(f"{root}/docs/03-rotina-diaria.md", "w") as f:
+        f.write("\n".join(R))
+
     # escritório
     keep = ["id", "nome", "cargo", "andar", "tarefa", "recebe", "entrega", "aprovacao", "gerente", "demo", "look", "prompt"]
-    data = [dict({k: a[k] for k in keep}, ferramentas=[{"n": n, "t": t} for n, t in a["ferramentas"]]) for a in AGENTS]
+    data = [dict({k: a[k] for k in keep}, ferramentas=[{"n": n, "t": t} for n, t in a["ferramentas"]],
+                 rotina=OPS[a["id"]]["rotina"], da_by=OPS[a["id"]]["da_by"], devolve=OPS[a["id"]]["devolve"], tom=OPS[a["id"]]["tom"], parada=OPS[a["id"]]["parada"]) for a in AGENTS]
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     with open(f"{root}/escritorio/template.html") as f:
         html = f.read()
     with open(f"{root}/escritorio/index.html", "w") as f:
-        f.write(html.replace("/*__AGENTS__*/[]", js))
+        f.write(html.replace("/*__AGENTS__*/[]", js).replace("/*__TABELA__*/''", json.dumps("\t".join(COLUNAS) + "\n" + "\n".join("\t".join(r) for r in rows), ensure_ascii=False)))
     print(f"{len(AGENTS)} agentes geradas")
 
 

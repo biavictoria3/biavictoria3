@@ -23,7 +23,7 @@ Legenda de ferramentas: **funciona no Claude** = roda só com o Projeto. **já c
 | Lara | Produtora de captação | 2 | Preparar a pauta de cada dia de gravação nos clientes: lista de takes, falas, checklist e autorizações de imagem. |
 | Gabi | Secretária do WhatsApp | Cobertura | Organizar tudo o que a By manda para si mesma no WhatsApp para nada se perder. |
 | Olívia | Financeiro e contratos | Cobertura | Acompanhar vencimentos, renovações e cobranças, deixando lembretes em rascunho para a By. |
-| Helena | Gerente | Cobertura | Ser a primeira e principal aprovadora da equipe: aprovar, mandar refazer ou decidir o dia a dia, e só levar para a By o que é decisão exclusiva dela, em lote, no boletim das 17h30. |
+| Helena | Gerente | Cobertura | Ser a primeira e principal aprovadora da equipe: aprovar, mandar refazer ou decidir o dia a dia. Quando não pode aprovar, manda a própria agente até a By. A Helena nunca vai até a By. |
 
 ## Como o trabalho circula
 
@@ -33,7 +33,7 @@ Conteúdo: bastidor chega (By, cliente ou Gabi) → Clara roteiriza → Helena a
 
 Tráfego: Tina lê as campanhas → Helena confere → By decide a verba e mexe na conta → Tina pede criativo novo para Clara e Iris.
 
-Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova, manda refazer ou resolve. Para a By só sobe o que sai da agência, envolve dinheiro, nome de cliente ou crise, e de preferência num lote só, no boletim das 17h30.
+Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova, manda refazer ou resolve. Quando a decisão é da By (algo que sai da agência, dinheiro, nome de cliente ou crise), a Helena não vai até a By: ela manda a própria agente subir, com a pergunta pronta.
 
 ## Andar 1, BySocial (prospecção, conteúdo e tráfego)
 
@@ -62,7 +62,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Lead sem prova de investimento: a Helena decide se descarta
 
 **Só a By decide:**
-- Nenhum caso no dia a dia. A By vê os leads aprovados no boletim
+- Nenhum caso no dia a dia
 
 ### Duda, Analista de leads
 
@@ -87,7 +87,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Decisor não confirmado: a Helena decide se segue com [confirmar]
 
 **Só a By decide:**
-- Lead com caso sensível (processo, crise, reclamação pública) (vai para a By em lote, no boletim das 17h30 da Helena)
+- Lead com caso sensível (processo, crise, reclamação pública) (a Helena confere e manda você até a By)
 
 ### Bela, Redatora de DMs
 
@@ -110,7 +110,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Checklist de tom e dor certa: a Helena revisa e devolve para refazer se precisar
 
 **Só a By decide:**
-- Toda DM antes de ser enviada, porque quem envia é a By (vai para a By em lote, no boletim das 17h30 da Helena)
+- Toda DM antes de ser enviada, porque quem envia é a By (a Helena confere e manda você até a By)
 
 ### Nina, Guardiã do funil
 
@@ -133,8 +133,8 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Mover cards, marcar lead como perdido e rascunhos de follow up: a Helena revisa
 
 **Só a By decide:**
-- Resposta a um lead antes de enviar (vai para a By em lote, no boletim das 17h30 da Helena)
-- Lead pediu preço ou proposta
+- Resposta a um lead antes de enviar (a Helena confere e manda você até a By)
+- Lead pediu preço ou proposta (a Helena confere e manda você até a By)
 
 ### Vera, Propostas comerciais
 
@@ -157,7 +157,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Escopo, formato e texto da proposta: a Helena revisa
 
 **Só a By decide:**
-- Valor da proposta e o envio (vai para a By em lote, no boletim das 17h30 da Helena)
+- Valor da proposta e o envio (a Helena confere e manda você até a By)
 
 ### Tina, Analista de tráfego
 
@@ -182,7 +182,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Dado faltando: a Helena procura antes de pedir à By
 
 **Só a By decide:**
-- Mudança de verba, pausa ou campanha nova (quem mexe na conta é a By) (vai para a By em lote, no boletim das 17h30 da Helena)
+- Mudança de verba, pausa ou campanha nova (quem mexe na conta é a By) (a Helena confere e manda você até a By)
 
 ### Júlia, Conteúdo que vende a BySocial
 
@@ -206,7 +206,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Pauta da semana antes da produção: a Helena aprova
 
 **Só a By decide:**
-- Uso de case, número ou nome de cliente (vai para a By em lote, no boletim das 17h30 da Helena)
+- Uso de case, número ou nome de cliente (a Helena confere e manda você até a By)
 
 ## Andar 2, Clientes
 
@@ -234,7 +234,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Preço, promoção ou horário sem fonte: a Helena procura na ficha do cliente
 
 **Só a By decide:**
-- Envio ao cliente (vai para a By em lote, no boletim das 17h30 da Helena)
+- Envio ao cliente (a Helena confere e manda você até a By)
 - Pessoa que pode não ter autorizado o uso da imagem
 
 ### Iris, Designer de carrosséis e artes
@@ -259,7 +259,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Falta logo ou cor: a Helena procura no Drive
 
 **Só a By decide:**
-- Envio ao cliente (vai para a By em lote, no boletim das 17h30 da Helena)
+- Envio ao cliente (a Helena confere e manda você até a By)
 
 ### Maya, Calendário e agendamento
 
@@ -283,7 +283,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Duas peças na mesma data: a Helena decide
 
 **Só a By decide:**
-- Liberar a publicação dos rascunhos no Metricool (vai para a By em lote, no boletim das 17h30 da Helena)
+- Liberar a publicação dos rascunhos no Metricool (a Helena confere e manda você até a By)
 
 ### Sofia, Comunidade dos clientes
 
@@ -306,7 +306,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Triagem e rascunhos de resposta: a Helena revisa
 
 **Só a By decide:**
-- Envio das respostas (vai para a By em lote, no boletim das 17h30 da Helena)
+- Envio das respostas (a Helena confere e manda você até a By)
 - Na hora, sem esperar o boletim: reclamação, tema de saúde ou cuidado (Nexo), ameaça, imprensa
 
 ### Rita, Relatórios de resultado
@@ -330,7 +330,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Dado faltando: a Helena procura antes de pedir à By
 
 **Só a By decide:**
-- Envio do relatório ao cliente (vai para a By em lote, no boletim das 17h30 da Helena)
+- Envio do relatório ao cliente (a Helena confere e manda você até a By)
 
 ### Lara, Produtora de captação
 
@@ -355,7 +355,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 
 **Só a By decide:**
 - Gravação com pessoas atendidas pela Nexo ou menores de idade
-- Envio da pauta ao cliente (vai para a By em lote, no boletim das 17h30 da Helena)
+- Envio da pauta ao cliente (a Helena confere e manda você até a By)
 
 ## Cobertura, sala da By (CEO)
 
@@ -382,7 +382,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Item que ela não entendeu: a Helena tenta entender pelo contexto antes
 
 **Só a By decide:**
-- O que só a By sabe (prazo combinado com cliente, áudio que ninguém entendeu) (vai para a By em lote, no boletim das 17h30 da Helena)
+- O que só a By sabe (prazo combinado com cliente, áudio que ninguém entendeu) (a Helena confere e manda você até a By)
 - Na hora: item urgente para hoje
 
 ### Olívia, Financeiro e contratos
@@ -408,12 +408,12 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Agenda de vencimentos e renovações: a Helena confere
 
 **Só a By decide:**
-- Toda cobrança e todo valor que não está documentado (vai para a By em lote, no boletim das 17h30 da Helena)
+- Toda cobrança e todo valor que não está documentado (a Helena confere e manda você até a By)
 - Atraso de pagamento
 
 ### Helena, Gerente
 
-**Tarefa:** Ser a primeira e principal aprovadora da equipe: aprovar, mandar refazer ou decidir o dia a dia, e só levar para a By o que é decisão exclusiva dela, em lote, no boletim das 17h30.
+**Tarefa:** Ser a primeira e principal aprovadora da equipe: aprovar, mandar refazer ou decidir o dia a dia. Quando não pode aprovar, manda a própria agente até a By. A Helena nunca vai até a By.
 
 **Recebe:**
 - Durante o dia: cada entrega pronta e cada dúvida das agentes, que vêm para ela antes de qualquer coisa
@@ -421,9 +421,10 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - O checklist de qualidade de cada agente e a lista do que só a By decide
 
 **Entrega:**
-- Na hora: APROVADA, REFAZER (com motivo e prazo) ou ESCALAR PARA A BY, para cada pedido
+- Na hora: APROVADA, REFAZER (com motivo e prazo) ou MANDAR ATÉ A BY, para cada pedido
 - Respostas às dúvidas das agentes que dá para resolver com a ficha, o Trello ou o histórico
-- Boletim das 17h30 com o lote de decisões da By, já conferido e em ordem de prioridade
+- Para cada agente mandada até a By: a decisão escrita para um sim ou não, com a recomendação dela
+- Boletim das 17h30 com o que ela resolveu sozinha
 
 **Ferramentas:**
 - Trello, todos os quadros (já conectado na sua conta)
@@ -431,7 +432,7 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 - Tarefa agendada para conferências durante o dia e às 17h30 (precisa conectar)
 - Análise no Claude (funciona no Claude)
 
-**Escala para a By só quando:**
+**Manda a agente até a By só quando:**
 - Tudo o que sai da agência: DM, mensagem, e-mail, resposta, publicação, envio ao cliente
 - Preço, valor, cobrança, verba de anúncio
 - Uso de case, número ou nome de cliente

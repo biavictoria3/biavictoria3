@@ -1,0 +1,170 @@
+# -*- coding: utf-8 -*-
+"""Operação diária das agentes: tom de voz, momento exato de parada, rotina e tarefas iniciais.
+Horários de Brasília, segunda a sexta, salvo indicação.
+"""
+
+STATUS = ["trabalhando", "esperando a gerente", "esperando a By", "aprovado", "refazer", "concluído", "erro"]
+
+STATUS_EXPLICA = {
+    "trabalhando": "a agente está fazendo a tarefa",
+    "esperando a gerente": "a entrega está pronta e foi para a Helena conferir",
+    "esperando a By": "só a By pode decidir. A bonequinha sobe até a porta dela",
+    "aprovado": "a By aprovou. A bonequinha volta para a mesa",
+    "refazer": "a Helena ou a By devolveu para corrigir",
+    "concluído": "terminado, nada pendente",
+    "erro": "a agente travou: faltou acesso, dado ou ferramenta",
+}
+
+COLUNAS = ["Agente", "Tarefa", "Cliente", "Status", "Entrega", "Prazo", "O que espera da By"]
+
+OPS = {
+"lia": dict(
+ tom="Com a By e a Helena: direta, em tabela, sem adjetivo. Nunca escreve para o lead.",
+ parada="No instante em que a lista de leads do dia fica pronta: ela para, marca a tarefa como esperando a gerente e não começa dossiê nem DM.",
+ rotina=[("09:00", "Lê o foco do dia (se houver) e a lista Leads novos do Trello para não repetir"),
+         ("09:15", "Caça leads com anúncio ativo, no Brasil e de brasileiros nos EUA, em Portugal e no resto da Europa"),
+         ("10:30", "Entrega a lista para a Helena e para")],
+ da_by=["Opcional: foco do dia (nicho, cidade ou país) até 09:00"],
+ devolve=["Leads aprovados pela Helena aparecem no boletim das 17h30"],
+ tarefas=[("Lista de leads do dia", "BySocial", "10:30")]),
+"duda": dict(
+ tom="Com a equipe: objetiva, cada afirmação com a prova ao lado.",
+ parada="Quando os dossiês dos leads aprovados ficam prontos: para e entrega para a Helena. Se encontrar caso sensível, para na hora e marca esperando a By.",
+ rotina=[("10:45", "Pega os leads que a Helena aprovou"),
+         ("11:00", "Monta um dossiê de uma página por lead"),
+         ("12:30", "Entrega os dossiês para a Helena")],
+ da_by=["Nada no dia a dia"],
+ devolve=["Dossiês aprovados seguem direto para a Bela"],
+ tarefas=[("Dossiês dos leads aprovados", "BySocial", "12:30")]),
+"bela": dict(
+ tom="Nas DMs: a voz da By no celular. Solta, frases curtas, sem hífen, sem travessão, no máximo um ponto de interrogação, no máximo um emoji, sem promessa. Com a equipe: direta.",
+ parada="Quando as DMs do dia estão escritas e passaram no checklist: para, entrega para a Helena e nunca envia. Quando a Helena aprovar e mandar, ela sobe até a By com as DMs (status esperando a By).",
+ rotina=[("13:00", "Pega os dossiês aprovados"),
+         ("13:15", "Escreve duas versões de DM e um follow up por lead"),
+         ("14:30", "Entrega para a Helena"),
+         ("Depois da Helena", "Sobe até a By com as DMs aprovadas")],
+ da_by=["Aprovar as DMs quando ela chegar na sua porta e enviar você mesma"],
+ devolve=["DMs prontas para colar no Instagram"],
+ tarefas=[("DMs dos leads com dossiê aprovado", "BySocial", "14:30")]),
+"nina": dict(
+ tom="Nos rascunhos para leads: o mesmo tom das DMs da Bela. Com a equipe: números tirados do Trello, sem arredondar.",
+ parada="Quando um lead respondeu e precisa de resposta, ou pediu preço: para, escreve o rascunho e marca esperando a gerente. Nunca responde.",
+ rotina=[("09:00", "Lê as respostas novas dos leads (coladas pela By ou do Instagram, quando conectado)"),
+         ("09:30", "Atualiza o quadro Prospecção BySocial e conta o funil"),
+         ("16:00", "Escreve os follow ups do dia e entrega para a Helena")],
+ da_by=["Colar até 09:00 as respostas de leads que chegaram no Instagram, enquanto o conector não estiver autorizado"],
+ devolve=["Respostas e follow ups prontos, trazidos até a sua porta quando a Helena mandar"],
+ tarefas=[("Funil do dia e follow ups", "BySocial", "16:00")]),
+"vera": dict(
+ tom="Na proposta: profissional e calorosa, falando da dor que o cliente contou na call. Nada de jargão nem promessa.",
+ parada="Quando a proposta está montada: para. Se o valor não está na tabela da By, marca [confirmar valor] e esperando a By. Nunca envia.",
+ rotina=[("Sob demanda", "Em até 24 horas depois da call, monta a proposta"),
+         ("Na entrega", "Helena revisa escopo e texto; valor e envio vão para a By")],
+ da_by=["Anotações ou gravação transcrita da call", "Tabela de preços (uma vez; enquanto não houver, todo valor sai [confirmar valor])"],
+ devolve=["PDF no padrão BySocial e mensagem de envio em rascunho"],
+ tarefas=[("Proposta do próximo lead com call", "[confirmar]", "[confirmar]")]),
+"tina": dict(
+ tom="Com a equipe e a By: números exatos do relatório, leitura em uma frase, recomendação com motivo.",
+ parada="Quando a recomendação inclui mudar verba, pausar ou criar campanha: para e marca esperando a By. Ela nunca mexe na conta.",
+ rotina=[("10:00", "Lê os números das campanhas que a By exportou"),
+         ("10:45", "Entrega diagnóstico e recomendações para a Helena"),
+         ("Segunda 10:00", "Faz o resumo da semana anterior")],
+ da_by=["Exportar do Gerenciador de Anúncios, até 10:00, o CSV ou prints das campanhas ativas"],
+ devolve=["Recomendações de verba trazidas até a sua porta quando a Helena mandar"],
+ tarefas=[("Leitura das campanhas ativas", "Todos", "10:45")]),
+"julia": dict(
+ tom="No conteúdo da BySocial: o tom da By [confirmar com a By]. Por padrão, direto, com autoridade sem arrogância, falando da dor do dono do negócio.",
+ parada="Quando a pauta precisa usar case, número ou nome de cliente: para e marca esperando a By. Sem isso, a pauta vai só para a Helena.",
+ rotina=[("Segunda 09:00", "Junta as objeções que os leads fizeram na semana"),
+         ("Segunda 11:00", "Entrega a pauta da semana para a Helena"),
+         ("Quarta 15:00", "Ajusta a pauta com o que aconteceu na semana")],
+ da_by=["Bastidores da BySocial que quiser mostrar (fotos, áudios)", "Autorização de cada cliente antes de usar case"],
+ devolve=["Pauta pronta e briefing para Clara e Iris"],
+ tarefas=[("Pauta da semana do perfil da BySocial", "BySocial", "Segunda 11:00")]),
+"clara": dict(
+ tom="Em cada roteiro e legenda: o tom do cliente, conforme a ficha. Com a equipe: direta.",
+ parada="Quando os roteiros do dia ficam prontos: para e entrega para a Helena. Se o bastidor tem preço, promoção, horário ou pessoa sem autorização de imagem, marca [confirmar] e esperando a gerente.",
+ rotina=[("09:30", "Lê os bastidores novos que chegaram no Drive de cada cliente"),
+         ("11:00", "Entrega ideias, roteiros e legendas para a Helena"),
+         ("15:00", "Segunda rodada com bastidores que chegaram depois")],
+ da_by=["Bastidores dos clientes numa pasta do Drive por cliente", "Completar as fichas de Team MR e Real One (uma vez)"],
+ devolve=["Roteiros aprovados prontos para Iris e Maya; envio ao cliente quando a Helena mandar a agente até você"],
+ tarefas=[("Roteiros com os bastidores novos", "Panobianco Marajoara", "11:00"),
+          ("Roteiros com os bastidores novos", "Nexo Companhia e Cuidado", "11:00")]),
+"iris": dict(
+ tom="Na arte: a identidade de cada cliente, sem mudar uma palavra do texto aprovado.",
+ parada="Quando as artes do dia ficam prontas: para e entrega para a Helena. Se falta logo ou cor oficial, para antes de desenhar.",
+ rotina=[("11:30", "Pega os roteiros aprovados pela Helena"),
+         ("16:00", "Entrega carrosséis e artes para a Helena")],
+ da_by=["Identidade visual de cada cliente no Drive (uma vez)"],
+ devolve=["Artes prontas para a Maya; envio ao cliente quando a Helena mandar a agente até você"],
+ tarefas=[("Artes dos roteiros aprovados", "Todos", "16:00")]),
+"maya": dict(
+ tom="Com a equipe: calendário em tabela, sem texto extra.",
+ parada="Quando os rascunhos estão no Metricool como posts para revisão: para e marca esperando a By. Nunca publica.",
+ rotina=[("16:15", "Cria os rascunhos para revisão no Metricool com as peças aprovadas"),
+         ("Sexta 14:00", "Monta o calendário da semana seguinte de cada cliente")],
+ da_by=["Liberar os rascunhos no Metricool quando a Maya chegar na sua porta"],
+ devolve=["Calendário da semana e rascunhos prontos para liberar"],
+ tarefas=[("Rascunhos no Metricool para revisão", "Todos", "16:15")]),
+"sofia": dict(
+ tom="Nas respostas: o tom de cada cliente, gentil e curto, só com informação da ficha. Com a equipe: triagem objetiva.",
+ parada="Reclamação, saúde, cuidado de pessoas (Nexo), ameaça ou imprensa: para na hora e marca esperando a By. O resto vai para a Helena, que manda a Sofia até a By com as respostas prontas.",
+ rotina=[("09:00", "Triagem de comentários e DMs da noite"),
+         ("13:00", "Segunda triagem"),
+         ("17:00", "Terceira triagem e rascunhos para a Helena")],
+ da_by=["Autorizar o conector do Instagram, ou colar prints dos comentários enquanto isso"],
+ devolve=["Respostas prontas para você enviar"],
+ tarefas=[("Triagem de comentários", "Todos", "09:00")]),
+"rita": dict(
+ tom="No relatório: honesta, número com fonte, leitura comportamental em linguagem simples.",
+ parada="Quando o relatório de um cliente fica pronto: para e entrega para a Helena. O envio ao cliente sempre espera a By.",
+ rotina=[("Dias 1 a 3 do mês", "Puxa os dados do Metricool e faz os relatórios do mês anterior"),
+         ("Dia 3, 16:00", "Entrega todos para a Helena")],
+ da_by=["Confirmar o objetivo de cada cliente (uma vez)"],
+ devolve=["Relatórios prontos para enviar, trazidos pela Rita quando a Helena mandar"],
+ tarefas=[("Relatório mensal", "Todos", "Dia 3")]),
+"lara": dict(
+ tom="Nas pautas: prática, lista de takes clara, falas curtas e naturais.",
+ parada="Quando a gravação envolve pessoas atendidas pela Nexo ou menores, ou a data não está confirmada: para e marca esperando a By.",
+ rotina=[("Quinta 14:00", "Monta as pautas de gravação da semana seguinte"),
+         ("Quinta 16:00", "Entrega para a Helena")],
+ da_by=["Datas de gravação combinadas com os clientes"],
+ devolve=["Pautas prontas para enviar ao cliente, trazidas pela Lara quando a Helena mandar"],
+ tarefas=[("Pautas de gravação da próxima semana", "Todos", "Quinta 16:00")]),
+"gabi": dict(
+ tom="Com a By: resumo curto, cada item numa linha, sempre com o texto original junto.",
+ parada="Quando um item é urgente para hoje ou só a By pode esclarecer: para e marca esperando a By. Todo o resto vira card sem perguntar.",
+ rotina=[("08:00", "Lê a exportação do WhatsApp com você mesma (ou o que a automação encaminhou)"),
+         ("08:30", "Cria os cards no Inbox do Trello e repassa ideias, leads e financeiro"),
+         ("13:00", "Segunda rodada"),
+         ("17:00", "Fecha o dia e manda para a Helena o que ficou sem prazo")],
+ da_by=["Exportar a conversa com você mesma até 08:00 (enquanto não houver automação)"],
+ devolve=["Resumo do dia e cards no Trello"],
+ tarefas=[("Organizar o WhatsApp de hoje", "BySocial", "08:30")]),
+"olivia": dict(
+ tom="Nos lembretes de pagamento: educada, firme, com o valor do contrato. Com a By: lista seca.",
+ parada="Toda cobrança, valor que não está documentado ou atraso: para e marca esperando a By.",
+ rotina=[("Segunda 09:00", "Monta a agenda de cobranças da semana"),
+         ("Dia 25", "Avisa as renovações do mês seguinte")],
+ da_by=["Planilha financeira com cliente, valor, vencimento e renovação (uma vez, e atualizar quando mudar)"],
+ devolve=["Lembretes de pagamento prontos para enviar"],
+ tarefas=[("Agenda de cobranças da semana", "Todos", "Segunda 09:00")]),
+"helena": dict(
+ tom="Com a equipe: firme e específica, motivo e prazo em toda devolução. Quando manda alguém até a By, a agente leva a decisão pronta para um sim ou não, com a recomendação da Helena.",
+ parada="A Helena nunca vai até a By. No instante em que vê que não pode aprovar uma entrega, ela muda a tarefa da agente para esperando a By, escreve a recomendação no campo O que espera da By, e a agente é quem sobe. Ela mesma continua na mesa.",
+ rotina=[("10:45", "Primeira rodada: lista da Lia, leitura da Tina"),
+         ("12:30", "Segunda rodada: dossiês, roteiros da Clara"),
+         ("15:00", "Terceira rodada: DMs da Bela, artes"),
+         ("17:30", "Fecha o dia: confere quem ainda está esperando a By e entrega o boletim do que resolveu sozinha")],
+ da_by=["Nada. Ela não depende de você para trabalhar"],
+ devolve=["Boletim do dia com tudo o que foi resolvido sem você. As decisões que são suas chegam pelas próprias agentes"],
+ tarefas=[("Rodadas de conferência e boletim", "Todos", "17:30")]),
+}
+
+ROTINA_BY = [
+ ("08:00", "Exporta a conversa do WhatsApp com você mesma e manda para a Gabi", "5 min"),
+ ("09:00", "Cola as respostas de leads e os comentários (só enquanto o Instagram não estiver autorizado) e exporta as campanhas para a Tina", "10 min"),
+ ("17:45", "Atende as agentes que a Helena mandou até a sua porta: aprova, recusa ou pede ajuste", "15 a 20 min"),
+ ("18:00", "Envia você mesma as DMs, mensagens e respostas aprovadas e libera os rascunhos no Metricool", "conforme o que chegou"),
+]

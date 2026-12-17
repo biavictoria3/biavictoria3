@@ -1,8 +1,10 @@
-# Escritório de agentes da BySocial
+# Sistema de agentes da BySocial
 
-- `docs/01-mapa-das-agentes.md`: as 16 agentes, com cargo, andar, tarefa, o que recebem, o que entregam, ferramentas e quando pedem aprovação
-- `prompts/`: um prompt por agente, pronto para colar nas instruções de um Projeto no Claude
-- `escritorio/index.html`: o escritório visual interativo (um único arquivo)
-- `docs/04-o-que-falta-conectar.md`: o que ainda precisa ser conectado
+- `docs/01-mapa-das-agentes.md`: as 16 agentes, quem aprova o quê e como o trabalho circula
+- `docs/02-tabela-de-tarefas.csv` e `.md`: a tabela que alimenta o escritório (abra o CSV no Google Sheets)
+- `docs/03-rotina-diaria.md`: horários de cada agente e o seu dia
+- `prompts/`: instruções completas de cada agente, para criar um Projeto no Claude
+- `escritorio/index.html`: o escritório animado, com modo real a partir da tabela colada
+- `docs/04-o-que-falta-conectar.md`: o que funciona, o que precisa de conexão e o que é manual
 
-As agentes ficam todas em `build.py`. Para mudar uma, edite lá e rode `python3 build.py`: isso gera de novo o mapa, os prompts e o escritório.
+As agentes ficam em `build.py` e `operacao.py`. Depois de mudar, rode `python3 build.py`.

@@ -1,36 +1,50 @@
-# O que falta conectar para as agentes trabalharem de verdade
+# O que funciona, o que precisa de conexão e o que continua manual
 
-Sem enfeite: o que já funciona, o que é só visual e o que depende de uma conexão.
+Sem enfeite. Atualizado com o sistema de tabela e o modo real do escritório.
 
-## Só visual
-- **O escritório** (artifact): as bonequinhas, o elevador, a fila e os status são simulação. Nenhuma agente real muda de status ali. Para isso seria preciso um lugar onde as agentes gravam o status delas (o Trello, por exemplo) e o escritório lendo esse lugar. Dá para fazer depois.
+## Já funciona só no Claude
 
-## Já funciona hoje, dentro do Claude
-- **Cada agente como Projeto**: crie um Projeto por agente e cole o prompt de `prompts/` nas instruções. Você manda o material e ela devolve o rascunho com o bloco STATUS no fim.
-- **Busca na web**: Lia e Duda já podem pesquisar.
-- **Suas skills**: proposta BySocial (Vera), carrossel Instagram (Iris), Método Abelha (Rita).
-- **Conectores já ativos na sua conta**: Trello, Metricool, Google Drive e Canva.
+| O quê | Como |
+|---|---|
+| As 16 agentes | Um Projeto no Claude para cada uma, com o prompt de `prompts/` nas instruções. Cada prompt tem entrada, saída, rotina, tom de voz, quem aprova, o momento exato de parar e as regras |
+| Linha da tabela | Toda resposta de agente termina com `LINHA DA TABELA` no formato `Agente \| Tarefa \| Cliente \| Status \| Entrega \| Prazo \| O que espera da By` |
+| Escritório em modo real | Cole a tabela (Google Sheets, CSV ou as linhas das agentes) em **Atualizar com a tabela real**. Quem está `esperando a By` sobe até a sua porta; quem está `esperando a gerente` vai até a mesa da Helena. Ao aprovar, a linha vira `aprovado`, a agente desce e a tabela atualizada fica pronta para copiar de volta |
+| Helena como primeira aprovadora | Ela aprova, manda refazer ou manda a própria agente até você. Ela nunca vai até você |
+| Busca na web | Lia e Duda |
+| Suas skills | Proposta BySocial (Vera), carrossel Instagram (Iris), Método Abelha (Rita) |
+| Conectores já ativos | Trello (quadros Prospecção BySocial, dos clientes, Agência Bysocial e Inbox), Metricool, Google Drive, Canva |
 
-## Precisa conectar ou montar
+## Precisa de conexão externa
 
-| # | O quê | Quem depende | Situação hoje | O que fazer |
-|---|---|---|---|---|
-| 1 | **Quadros no Trello** | Todas | Feito | Workspace Clientes \| By Social: quadro novo **Prospecção BySocial** (Leads novos, Aprovado, Abordado, Respondeu, Conversa, Call marcada, Proposta, Fechado, Perdido, com etiquetas Brasileiro no exterior, Esperando aprovação da By e Refazer (Helena)). Clientes e BySocial usam os quadros que já existiam. Gabi usa o Inbox do Trello |
-| 2 | **WhatsApp** | Gabi | **Não existe conector** | Opção simples: no WhatsApp, abrir a conversa com você mesma, Exportar conversa, mandar o .txt para a Gabi uma vez por dia. Opção automática: WhatsApp Business API (via Twilio, Z-API ou similar) mais Zapier ou Make encaminhando cada mensagem para o Inbox do Trello. Custa uma assinatura [confirmar valores com o fornecedor] |
-| 3 | **Áudios do WhatsApp** | Gabi | Áudio exportado não vira texto sozinho | Transcrever antes (o próprio WhatsApp transcreve em alguns aparelhos) ou incluir transcrição na automação |
-| 4 | **Instagram** | Sofia, Nina, Bela | O conector existe na sua conta mas **precisa de autorização** | Autorizar o conector do Instagram nas configurações de conectores do claude.ai. Mesmo conectado, nada é enviado sem você aprovar |
-| 5 | **Instagram dos clientes** | Sofia | Cada perfil de cliente precisa de acesso próprio | Pedir acesso de cada cliente como conta profissional ligada a uma página do Facebook [confirmar com cada cliente] |
-| 6 | **Biblioteca de Anúncios da Meta** | Lia, Duda | A busca na web nem sempre abre a Biblioteca | Usar o Claude in Chrome (extensão) para a Lia navegar na Biblioteca e nos perfis |
-| 7 | **Gerenciador de Anúncios da Meta** | Tina | Sem conector | Por enquanto: exportar CSV ou mandar prints. Depois: conferir se o Metricool da sua conta já puxa os anúncios dos clientes |
-| 8 | **Metricool dos clientes** | Maya, Rita | Metricool conectado | Confirmar se todos os 5 perfis (Panobianco Marajoara, Nexo, Team MR, Real One, BySocial) estão como marcas no Metricool |
-| 9 | **Planilha financeira** | Olívia | Não existe | Criar uma planilha no Google Drive com cliente, valor, vencimento e renovação. Os valores vêm de você |
-| 10 | **Horário fixo da Helena (17h30)** | Helena | Um Projeto no Claude não roda sozinho | Criar uma tarefa agendada (no Cowork ou numa sessão do Claude Code) que todo dia às 17h30 lê os quadros do Trello e gera o boletim. Posso criar quando os quadros existirem |
-| 11 | **Fichas dos clientes** | Clara, Sofia, Iris, Lara | Campos [confirmar] nos prompts | Completar nicho, público, tom, regras e identidade visual de Team MR e Real One, e detalhes de Panobianco Marajoara e Nexo |
-| 12 | **Tabela de preços** | Vera | Não existe nos prompts | Mandar sua tabela de valores. Sem ela, toda proposta sai com [confirmar valor] |
+| O quê | Quem depende | Situação | O que fazer |
+|---|---|---|---|
+| WhatsApp | Gabi | **Não existe conector** | Hoje: exportar a conversa com você mesma e mandar para a Gabi. Automático: WhatsApp Business API (Twilio, Z-API ou similar) com Zapier ou Make mandando cada mensagem para o Inbox do Trello. Custo [confirmar com o fornecedor] |
+| Instagram | Sofia, Nina | O conector existe, **falta autorizar** | Autorizar nas configurações de conectores do claude.ai. Mesmo conectado, nada sai sem a sua aprovação |
+| Instagram dos clientes | Sofia | Cada perfil precisa de acesso | Conta profissional ligada a uma página do Facebook de cada cliente [confirmar com cada um] |
+| Biblioteca de Anúncios da Meta | Lia, Duda | A busca na web nem sempre abre | Claude in Chrome |
+| Gerenciador de Anúncios da Meta | Tina | Sem conector | CSV ou prints. Conferir se o Metricool já puxa os anúncios |
+| Horários da rotina | Todas, sobretudo Gabi (08:00) e Helena (rodadas e 17:30) | Projeto não roda sozinho | Tarefas agendadas (Cowork ou Claude Code) que leem o Trello e devolvem as linhas da tabela |
+| Escritório lendo a planilha sozinho | Você | Hoje é colando | Ligar a página ao Google Sheets ou ao Trello para ler a tabela sem colar. Dá para fazer numa próxima etapa |
+| Planilha financeira | Olívia | Não existe | Criar no Google Drive com cliente, valor, vencimento e renovação |
 
-## Ordem que eu sugiro
-1. Fichas dos clientes e tabela de preços (só você tem essa informação)
-3. Criar os 16 Projetos com os prompts
+## Continua manual
+
+| O quê | Quem faz | Quando |
+|---|---|---|
+| Exportar a conversa do WhatsApp | Você | 08:00 |
+| Colar respostas de leads e comentários (até autorizar o Instagram) | Você | 09:00 |
+| Exportar as campanhas para a Tina | Você | 09:00 |
+| Acionar cada agente no horário da rotina | Você, até existirem as tarefas agendadas | Ver `03-rotina-diaria.md` |
+| Copiar as linhas da tabela das agentes para a planilha e para o escritório | Você | Quando elas entregarem |
+| Atender quem está na sua porta | Você | 17:45 |
+| Enviar DMs, mensagens, respostas e propostas | **Sempre você** | 18:00 |
+| Completar as fichas de Team MR e Real One e mandar a tabela de preços | Você | Uma vez |
+
+## Ordem sugerida
+
+1. Fichas dos clientes e tabela de preços (só você tem)
+2. Criar os 16 Projetos com os prompts
+3. Subir `02-tabela-de-tarefas.csv` no Google Sheets: é a sua central
 4. Autorizar o Instagram
-5. Gabi com exportação manual do WhatsApp por uma semana, e só depois decidir se vale automatizar
-6. Tarefa agendada da Helena
+5. Uma semana com a rotina manual, colando a tabela no escritório no fim do dia
+6. Depois disso, tarefas agendadas para Gabi e Helena e o escritório lendo a planilha sozinho
