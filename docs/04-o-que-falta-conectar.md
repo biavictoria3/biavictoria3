@@ -15,7 +15,7 @@ Sem enfeite: o que já funciona, o que é só visual e o que depende de uma cone
 
 | # | O quê | Quem depende | Situação hoje | O que fazer |
 |---|---|---|---|---|
-| 1 | **Quadros no Trello** | Todas, sobretudo Gabi, Nina e Helena | Trello conectado, quadros ainda não existem | Criar: Inbox (Gabi), Prospecção com as etapas Leads novos, Abordado, Respondeu, Conversa, Call marcada, Proposta, Fechado, Perdido (Lia, Nina), um quadro por cliente (Clara, Iris, Maya, Lara) e Conteúdo BySocial (Júlia). Posso criar quando você quiser |
+| 1 | **Quadros no Trello** | Todas | Feito | Workspace Clientes \| By Social: quadro novo **Prospecção BySocial** (Leads novos, Aprovado, Abordado, Respondeu, Conversa, Call marcada, Proposta, Fechado, Perdido, com etiquetas Brasileiro no exterior, Esperando aprovação da By e Refazer (Helena)). Clientes e BySocial usam os quadros que já existiam. Gabi usa o Inbox do Trello |
 | 2 | **WhatsApp** | Gabi | **Não existe conector** | Opção simples: no WhatsApp, abrir a conversa com você mesma, Exportar conversa, mandar o .txt para a Gabi uma vez por dia. Opção automática: WhatsApp Business API (via Twilio, Z-API ou similar) mais Zapier ou Make encaminhando cada mensagem para o Inbox do Trello. Custa uma assinatura [confirmar valores com o fornecedor] |
 | 3 | **Áudios do WhatsApp** | Gabi | Áudio exportado não vira texto sozinho | Transcrever antes (o próprio WhatsApp transcreve em alguns aparelhos) ou incluir transcrição na automação |
 | 4 | **Instagram** | Sofia, Nina, Bela | O conector existe na sua conta mas **precisa de autorização** | Autorizar o conector do Instagram nas configurações de conectores do claude.ai. Mesmo conectado, nada é enviado sem você aprovar |
@@ -30,7 +30,6 @@ Sem enfeite: o que já funciona, o que é só visual e o que depende de uma cone
 
 ## Ordem que eu sugiro
 1. Fichas dos clientes e tabela de preços (só você tem essa informação)
-2. Quadros no Trello
 3. Criar os 16 Projetos com os prompts
 4. Autorizar o Instagram
 5. Gabi com exportação manual do WhatsApp por uma semana, e só depois decidir se vale automatizar

@@ -32,7 +32,7 @@ Nunca diga que a BySocial atende clientes no exterior. Nunca invente depoimento.
 
 ## Ferramentas
 - Escrita no Claude (funciona no Claude)
-- Trello, quadro Conteúdo BySocial (já conectado na sua conta)
+- Trello, quadro Agência Bysocial (já conectado na sua conta)
 
 ## Quando parar e pedir a aprovação da By
 - Antes de usar qualquer case, número ou nome de cliente: precisa da autorização do cliente

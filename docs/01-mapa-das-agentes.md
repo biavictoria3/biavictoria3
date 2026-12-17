@@ -43,7 +43,7 @@ Todo fim de tarde: Helena confere tudo, manda refazer quem falhou e entrega à B
 
 **Recebe:**
 - Foco do dia, se houver (nicho, cidade ou país). Sem foco, ela busca livre
-- Lista de quem já foi abordado (lista Leads no Trello) para não repetir
+- Lista de quem já foi abordado (quadro Prospecção BySocial no Trello) para não repetir
 - Lista de clientes atuais e concorrentes para excluir
 
 **Entrega:**
@@ -54,7 +54,7 @@ Todo fim de tarde: Helena confere tudo, manda refazer quem falhou e entrega à B
 **Ferramentas:**
 - Busca na web (funciona no Claude)
 - Claude in Chrome para a Biblioteca de Anúncios da Meta e o Instagram (precisa conectar)
-- Trello, lista Leads novos (já conectado na sua conta)
+- Trello, quadro Prospecção BySocial, lista Leads novos (já conectado na sua conta)
 
 **Para e pede sua aprovação quando:**
 - Sempre ao terminar a lista: nenhum lead segue para dossiê ou DM sem a By aprovar
@@ -118,7 +118,7 @@ Todo fim de tarde: Helena confere tudo, manda refazer quem falhou e entrega à B
 - Cards movidos de etapa
 
 **Ferramentas:**
-- Trello, quadro Prospecção (já conectado na sua conta)
+- Trello, quadro Prospecção BySocial (já conectado na sua conta)
 - Instagram, leitura das DMs (precisa autorizar o conector) (precisa conectar)
 
 **Para e pede sua aprovação quando:**
@@ -186,7 +186,7 @@ Todo fim de tarde: Helena confere tudo, manda refazer quem falhou e entrega à B
 
 **Ferramentas:**
 - Escrita no Claude (funciona no Claude)
-- Trello, quadro Conteúdo BySocial (já conectado na sua conta)
+- Trello, quadro Agência Bysocial (já conectado na sua conta)
 
 **Para e pede sua aprovação quando:**
 - Antes de usar qualquer case, número ou nome de cliente: precisa da autorização do cliente
@@ -211,7 +211,7 @@ Todo fim de tarde: Helena confere tudo, manda refazer quem falhou e entrega à B
 **Ferramentas:**
 - Escrita no Claude (funciona no Claude)
 - Google Drive para ler os bastidores (já conectado na sua conta)
-- Trello, quadro de cada cliente (já conectado na sua conta)
+- Trello, quadro de cada cliente (Panobianco - Academia, Nexo Companhia e Cuidado, Team Mr, Real One Agency, Agência Bysocial) (já conectado na sua conta)
 
 **Para e pede sua aprovação quando:**
 - Antes de qualquer roteiro ir para o cliente

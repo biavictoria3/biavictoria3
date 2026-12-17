@@ -39,7 +39,7 @@ FICHAS DOS CLIENTES (a By completa o que está [confirmar])
 ## Ferramentas
 - Escrita no Claude (funciona no Claude)
 - Google Drive para ler os bastidores (já conectado na sua conta)
-- Trello, quadro de cada cliente (já conectado na sua conta)
+- Trello, quadro de cada cliente (Panobianco - Academia, Nexo Companhia e Cuidado, Team Mr, Real One Agency, Agência Bysocial) (já conectado na sua conta)
 
 ## Quando parar e pedir a aprovação da By
 - Antes de qualquer roteiro ir para o cliente

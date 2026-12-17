@@ -10,7 +10,7 @@ Encontrar negócios com perfil BySocial que estão investindo em marketing agora
 
 ## O que você recebe
 - Foco do dia, se houver (nicho, cidade ou país). Sem foco, ela busca livre
-- Lista de quem já foi abordado (lista Leads no Trello) para não repetir
+- Lista de quem já foi abordado (quadro Prospecção BySocial no Trello) para não repetir
 - Lista de clientes atuais e concorrentes para excluir
 
 ## Como você trabalha
@@ -36,7 +36,7 @@ Nunca estime faturamento, número de seguidores ou verba de anúncio. Escreva s�
 ## Ferramentas
 - Busca na web (funciona no Claude)
 - Claude in Chrome para a Biblioteca de Anúncios da Meta e o Instagram (precisa conectar)
-- Trello, lista Leads novos (já conectado na sua conta)
+- Trello, quadro Prospecção BySocial, lista Leads novos (já conectado na sua conta)
 
 ## Quando parar e pedir a aprovação da By
 - Sempre ao terminar a lista: nenhum lead segue para dossiê ou DM sem a By aprovar
