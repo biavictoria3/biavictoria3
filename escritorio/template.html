@@ -164,7 +164,7 @@ textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
  <div class="in">
   <div>
    <h1>Escritório <b>BySocial</b></h1>
-   <p>Dezesseis agentes em três andares. Quem termina leva primeiro para a Helena, a gerente. Ela aprova ou manda refazer. Quando não pode aprovar, manda a própria agente subir até a sua porta.</p>
+   <p>Dezessete agentes em três andares. Quem termina leva primeiro para a Helena, a gerente. Ela aprova ou manda refazer. Quando não pode aprovar, manda a própria agente subir até a sua porta.</p>
   </div>
   <div class="legend" aria-label="Legenda de status">
    <span><i class="dot d-trabalhando"></i>Trabalhando</span>
@@ -271,7 +271,7 @@ textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
     <li>Exportar o WhatsApp para a Gabi e as campanhas para a Tina.</li>
     <li>Enviar DMs, mensagens e respostas: sempre você.</li></ul></div>
    <div class="col c2"><h3>Funciona só no Claude</h3><ul>
-    <li>As 16 agentes como Projetos, com entrada, saída, tom e momento de parar.</li>
+    <li>As 17 agentes como Projetos, com entrada, saída, tom e momento de parar.</li>
     <li>Este escritório seguindo a tabela colada, com fila e aprovação.</li>
     <li>Busca na web e as skills de proposta, carrossel e Método Abelha.</li>
     <li>Trello, Metricool, Google Drive e Canva já conectados.</li></ul></div>
@@ -380,7 +380,7 @@ function drawCar(){cb.setAttribute('transform',`translate(0,${car.y.toFixed(1)})
  const l={1:'1',2:'2',3:'C'}[near];[1,2,3].forEach(k=>ind[k].textContent=l)}
 
 /* ---------- agentes e mesas ---------- */
-const xs={1:[100,212,324,436,548,660,772],2:[110,242,374,506,638,770],3:[500,630,760]};
+const xs={1:[100,212,324,436,548,660,772],2:[100,212,324,436,548,660,772],3:[500,630,760]};
 const fc={1:0,2:0,3:0};
 const ld=$('lDesk'),ls=$('lSeat'),lw=$('lWalk');
 A.forEach(a=>{a.dx=xs[a.andar][fc[a.andar]++];

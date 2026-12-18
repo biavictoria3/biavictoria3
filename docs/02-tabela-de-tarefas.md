@@ -39,6 +39,10 @@ O arquivo `02-tabela-de-tarefas.csv` abre direto no Google Sheets ou no Excel. A
 | Vera | Proposta do próximo lead com call | [confirmar] | trabalhando |   | [confirmar] | Nada por enquanto |
 | Tina | Leitura das campanhas ativas | Todos | trabalhando |   | 10:45 | Nada por enquanto |
 | Júlia | Pauta da semana do perfil da BySocial | BySocial | trabalhando |   | Segunda 11:00 | Nada por enquanto |
+| Alice | Plano do mês | Panobianco Marajoara | trabalhando |   | Dia 5 | Nada por enquanto |
+| Alice | Plano do mês | Nexo Companhia e Cuidado | trabalhando |   | Dia 5 | Nada por enquanto |
+| Alice | Ficha estratégica | Team MR | trabalhando |   | [confirmar] | Nada por enquanto |
+| Alice | Ficha estratégica | Real One | trabalhando |   | [confirmar] | Nada por enquanto |
 | Clara | Roteiros com os bastidores novos | Panobianco Marajoara | trabalhando |   | 11:00 | Nada por enquanto |
 | Clara | Roteiros com os bastidores novos | Nexo Companhia e Cuidado | trabalhando |   | 11:00 | Nada por enquanto |
 | Iris | Artes dos roteiros aprovados | Todos | trabalhando |   | 16:00 | Nada por enquanto |

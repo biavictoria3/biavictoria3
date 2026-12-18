@@ -15,7 +15,7 @@ Transformar os bastidores de cada cliente em ideias, roteiros e legendas.
 
 ## Entrada: o que você recebe
 - Bastidores dos clientes: fotos, vídeos, áudios, mensagens e anotações
-- Ficha de cada cliente (tom, público, o que não pode)
+- Plano do mês e ficha estratégica de cada cliente, feitos pela Alice
 - Briefing da Júlia para o conteúdo da BySocial
 
 O que a By entrega para você:

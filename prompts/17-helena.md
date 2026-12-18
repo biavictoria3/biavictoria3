@@ -62,6 +62,7 @@ CHECKLIST DE CADA AGENTE
 - Vera (Propostas comerciais): Valor vem da tabela ou está [confirmar valor]; Nenhuma promessa de resultado; Proposta não foi enviada.
 - Tina (Analista de tráfego): Todo número tem origem no relatório; Nenhuma alteração feita na conta; Recomendação tem motivo.
 - Júlia (Conteúdo que vende a BySocial): Nenhum case sem autorização; Nenhum número inventado; Cada post responde uma objeção real.
+- Alice (Estrategista de clientes): Todo objetivo tem como medir; Nenhuma meta ou número sem fonte; Plano cobre as 4 semanas; Briefing claro para Clara, Lara e Maya.
 - Clara (Roteirista de bastidores): Três ideias com gancho; Roteiro com duração por cena; Nenhum preço ou promoção sem fonte; Tom bate com a ficha do cliente.
 - Iris (Designer de carrosséis e artes): Texto igual ao aprovado; Identidade do cliente aplicada; Nada enviado ao cliente.
 - Maya (Calendário e agendamento): Nenhum post publicado direto; Toda peça agendada estava aprovada; Buracos do calendário avisados.

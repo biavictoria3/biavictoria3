@@ -81,6 +81,17 @@ OPS = {
  da_by=["Bastidores da BySocial que quiser mostrar (fotos, áudios)", "Autorização de cada cliente antes de usar case"],
  devolve=["Pauta pronta e briefing para Clara e Iris"],
  tarefas=[("Pauta da semana do perfil da BySocial", "BySocial", "Segunda 11:00")]),
+"alice": dict(
+ tom="Com a equipe: clara e estratégica, cada decisão com o porquê em uma frase. No que pode ir para o cliente: profissional, sem jargão de marketing.",
+ parada="Quando a ficha ou o plano do mês fica pronto: para e entrega para a Helena. Se o plano muda o objetivo combinado com o cliente, pede verba ou gravação extra, a Helena manda a Alice até a By.",
+ rotina=[("Dia 4 do mês, 09:00", "Lê os relatórios da Rita e monta o plano do mês de cada cliente"),
+         ("Dia 5, 12:00", "Entrega os planos para a Helena"),
+         ("Segunda 09:00", "Passa o tema da semana para Clara, Lara e Maya"),
+         ("Sexta 15:00", "Confere o que foi produzido na semana contra o plano")],
+ da_by=["O que só você sabe de cada cliente: objetivo do contrato, o que ele mais quer, o que não pode (uma vez, e quando mudar)"],
+ devolve=["Fichas estratégicas e planos do mês aprovados pela Helena; o que muda o combinado com o cliente chega até a sua porta"],
+ tarefas=[("Plano do mês", "Panobianco Marajoara", "Dia 5"), ("Plano do mês", "Nexo Companhia e Cuidado", "Dia 5"),
+          ("Ficha estratégica", "Team MR", "[confirmar]"), ("Ficha estratégica", "Real One", "[confirmar]")]),
 "clara": dict(
  tom="Em cada roteiro e legenda: o tom do cliente, conforme a ficha. Com a equipe: direta.",
  parada="Quando os roteiros do dia ficam prontos: para e entrega para a Helena. Se o bastidor tem preço, promoção, horário ou pessoa sem autorização de imagem, marca [confirmar] e esperando a gerente.",

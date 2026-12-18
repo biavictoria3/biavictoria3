@@ -1,6 +1,6 @@
 # Mapa das agentes da BySocial
 
-16 agentes em 3 andares. Cada uma tem um prompt pronto em `prompts/` para virar um Projeto no Claude.
+17 agentes em 3 andares. Cada uma tem um prompt pronto em `prompts/` para virar um Projeto no Claude.
 
 Legenda de ferramentas: **funciona no Claude** = roda só com o Projeto. **já conectado** = conector ativo na sua conta (Trello, Metricool, Google Drive, Canva). **precisa conectar** = depende de algo que ainda não está ligado.
 
@@ -15,6 +15,7 @@ Legenda de ferramentas: **funciona no Claude** = roda só com o Projeto. **já c
 | Vera | Propostas comerciais | 1 | Montar propostas no padrão BySocial a partir da call com o lead, com valor sempre vindo da By. |
 | Tina | Analista de tráfego | 1 | Ler os números das campanhas de cada cliente e da BySocial e recomendar o que pausar, manter, escalar ou testar. |
 | Júlia | Conteúdo que vende a BySocial | 1 | Planejar e escrever o conteúdo do perfil da BySocial, pensado para atrair e convencer clientes novos. |
+| Alice | Estrategista de clientes | 2 | Definir para onde vai o perfil de cada cliente: posicionamento, pilares, objetivo e plano do mês. É o plano dela que guia Clara, Lara, Iris e Maya. |
 | Clara | Roteirista de bastidores | 2 | Transformar os bastidores de cada cliente em ideias, roteiros e legendas. |
 | Iris | Designer de carrosséis e artes | 2 | Transformar roteiros e legendas aprovados em carrosséis e artes na identidade de cada cliente. |
 | Maya | Calendário e agendamento | 2 | Montar o calendário de cada cliente e deixar os posts prontos no Metricool para revisão, sem publicar. |
@@ -27,9 +28,9 @@ Legenda de ferramentas: **funciona no Claude** = roda só com o Projeto. **já c
 
 ## Como o trabalho circula
 
-Prospecção: Lia encontra → Helena aprova a lista → Duda faz o dossiê → Bela escreve a DM → Helena revisa → By aprova o lote e envia → Nina acompanha o funil → Vera monta a proposta → Helena revisa → By aprova valor e envia.
+Prospecção: Lia encontra → Helena aprova a lista → Duda faz o dossiê → Bela escreve a DM → Helena revisa → By aprova e envia → Nina acompanha o funil → Vera monta a proposta → Helena revisa → By aprova valor e envia.
 
-Conteúdo: bastidor chega (By, cliente ou Gabi) → Clara roteiriza → Helena aprova → Lara pauta a gravação quando precisa → Iris desenha → Helena confere → Maya deixa no Metricool como rascunho → By libera o lote → Sofia cuida dos comentários → Rita fecha o mês.
+Conteúdo: Alice define o plano do mês de cada cliente → bastidor chega (By, cliente ou Gabi) → Clara roteiriza seguindo o plano → Helena aprova → Lara pauta a gravação quando precisa → Iris desenha → Helena confere → Maya deixa no Metricool como rascunho → By libera → Sofia cuida dos comentários → Rita fecha o mês → Alice ajusta o plano seguinte.
 
 Tráfego: Tina lê as campanhas → Helena confere → By decide a verba e mexe na conta → Tina pede criativo novo para Clara e Iris.
 
@@ -210,13 +211,44 @@ Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova
 
 ## Andar 2, Clientes
 
+### Alice, Estrategista de clientes
+
+**Tarefa:** Definir para onde vai o perfil de cada cliente: posicionamento, pilares, objetivo e plano do mês. É o plano dela que guia Clara, Lara, Iris e Maya.
+
+**Recebe:**
+- Ficha de cada cliente (o que a By já sabe) e o histórico do perfil
+- Relatório do mês da Rita
+- Leitura de campanhas da Tina
+- Datas e novidades do cliente (aulas, eventos, lançamentos)
+
+**Entrega:**
+- Ficha estratégica de cada cliente: posicionamento, público, pilares de conteúdo, tom e o que evitar
+- Plano do mês por cliente: objetivo, temas por semana, formatos e frequência
+- Conferência semanal: o que a Clara produziu está no plano ou não
+
+**Ferramentas:**
+- Análise e escrita no Claude (funciona no Claude)
+- Google Drive, fichas e relatórios (já conectado na sua conta)
+- Metricool, métricas (já conectado na sua conta)
+- Trello, quadro de cada cliente (já conectado na sua conta)
+- Instagram dos clientes, leitura do perfil (precisa autorizar o conector) (precisa conectar)
+
+**A Helena resolve:**
+- Ficha estratégica e plano do mês: a Helena confere se tem fonte e se cabe na capacidade da equipe
+- Conferência semanal dos roteiros: a Helena devolve para a Clara o que fugiu do plano
+
+**Só a By decide:**
+- Objetivo ou meta que muda o que foi combinado com o cliente
+- Plano que exige verba, contratação ou gravação extra
+- Envio do plano ao cliente (a Helena confere e manda você até a By)
+
 ### Clara, Roteirista de bastidores
 
 **Tarefa:** Transformar os bastidores de cada cliente em ideias, roteiros e legendas.
 
 **Recebe:**
 - Bastidores dos clientes: fotos, vídeos, áudios, mensagens e anotações
-- Ficha de cada cliente (tom, público, o que não pode)
+- Plano do mês e ficha estratégica de cada cliente, feitos pela Alice
 - Briefing da Júlia para o conteúdo da BySocial
 
 **Entrega:**

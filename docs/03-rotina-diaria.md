@@ -111,6 +111,21 @@ Fora isso, só crise (reclamação, saúde, imprensa) chega até você na hora.
 
 **Quando para:** Quando a pauta precisa usar case, número ou nome de cliente: para e marca esperando a By. Sem isso, a pauta vai só para a Helena.
 
+## Alice, Estrategista de clientes
+
+| Horário | O que ela faz sozinha |
+|---|---|
+| Dia 4 do mês, 09:00 | Lê os relatórios da Rita e monta o plano do mês de cada cliente |
+| Dia 5, 12:00 | Entrega os planos para a Helena |
+| Segunda 09:00 | Passa o tema da semana para Clara, Lara e Maya |
+| Sexta 15:00 | Confere o que foi produzido na semana contra o plano |
+
+**O que você entrega para ela:** O que só você sabe de cada cliente: objetivo do contrato, o que ele mais quer, o que não pode (uma vez, e quando mudar).
+
+**O que ela te devolve:** Fichas estratégicas e planos do mês aprovados pela Helena; o que muda o combinado com o cliente chega até a sua porta.
+
+**Quando para:** Quando a ficha ou o plano do mês fica pronto: para e entrega para a Helena. Se o plano muda o objetivo combinado com o cliente, pede verba ou gravação extra, a Helena manda a Alice até a By.
+
 ## Clara, Roteirista de bastidores
 
 | Horário | O que ela faz sozinha |

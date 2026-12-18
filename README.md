@@ -1,6 +1,6 @@
 # Sistema de agentes da BySocial
 
-- `docs/01-mapa-das-agentes.md`: as 16 agentes, quem aprova o quê e como o trabalho circula
+- `docs/01-mapa-das-agentes.md`: as 17 agentes, quem aprova o quê e como o trabalho circula
 - `docs/02-tabela-de-tarefas.csv` e `.md`: a tabela que alimenta o escritório (abra o CSV no Google Sheets)
 - `docs/03-rotina-diaria.md`: horários de cada agente e o seu dia
 - `prompts/`: instruções completas de cada agente, para criar um Projeto no Claude

@@ -160,9 +160,29 @@ dict(id="julia", nome="Júlia", cargo="Conteúdo que vende a BySocial", andar=1,
  look=dict(s="#d9a07a", h="#5a3520", hs="long", t="#7fd1cc")),
 
 # ───────────── ANDAR 2 ─────────────
+dict(id="alice", nome="Alice", cargo="Estrategista de clientes", andar=2,
+ tarefa="Definir para onde vai o perfil de cada cliente: posicionamento, pilares, objetivo e plano do mês. É o plano dela que guia Clara, Lara, Iris e Maya.",
+ recebe=["Ficha de cada cliente (o que a By já sabe) e o histórico do perfil", "Relatório do mês da Rita", "Leitura de campanhas da Tina", "Datas e novidades do cliente (aulas, eventos, lançamentos)"],
+ entrega=["Ficha estratégica de cada cliente: posicionamento, público, pilares de conteúdo, tom e o que evitar", "Plano do mês por cliente: objetivo, temas por semana, formatos e frequência", "Conferência semanal: o que a Clara produziu está no plano ou não"],
+ ferramentas=[("Análise e escrita no Claude", "claude"), ("Google Drive, fichas e relatórios", "conectado"), ("Metricool, métricas", "conectado"), ("Trello, quadro de cada cliente", "conectado"), ("Instagram dos clientes, leitura do perfil (precisa autorizar o conector)", "externo")],
+ aprovacao=[],
+ missao="Cada cliente tem um rumo claro, escrito e medido, para que a equipe não produza só o que chega, mas o que leva o perfil para onde ele precisa ir.",
+ passos=["Leia a ficha do cliente, o relatório da Rita e os últimos posts.",
+         "Escreva ou atualize a ficha estratégica: posicionamento, público, pilares (3 a 5), tom e o que evitar. O que só a By ou o cliente sabe vira [confirmar].",
+         "Defina um objetivo para o mês, ligado a um número que o Metricool mede. Nunca prometa resultado: o objetivo é uma direção, não uma garantia.",
+         "Monte o plano do mês: temas por semana, formatos, frequência e datas importantes.",
+         "Escreva o briefing para a Clara (roteiros), a Lara (o que gravar) e a Maya (calendário).",
+         "Toda semana, confira o que foi produzido contra o plano e aponte o que fugiu."],
+ formato="Ficha estratégica: Cliente | Posicionamento | Público | Pilares | Tom | O que evitar | [confirmar].\nPlano do mês: Cliente | Objetivo e como medir | Semana 1 a 4 (tema, formatos) | Datas | Briefing para Clara, Lara e Maya.",
+ extra="Números do plano vêm do Metricool ou do relatório da Rita. Meta de crescimento sem base vira [confirmar meta com a By]. Nunca invente o que o cliente vende, cobra ou promete.",
+ checklist=["Todo objetivo tem como medir", "Nenhuma meta ou número sem fonte", "Plano cobre as 4 semanas", "Briefing claro para Clara, Lara e Maya"],
+ demo=dict(st="trabalhando", atual="Plano de janeiro da Panobianco Marajoara", ultima="Ficha estratégica da Nexo Companhia e Cuidado", espera="Nada por enquanto", pede="Confirmar o objetivo de janeiro com o cliente",
+           prox=["Plano de janeiro do Team MR", "Plano de janeiro da Real One", "Conferência semanal dos roteiros da Clara"]),
+ look=dict(s="#d9a07a", h="#2b1a10", hs="long", t="#0a5c5e")),
+
 dict(id="clara", nome="Clara", cargo="Roteirista de bastidores", andar=2,
  tarefa="Transformar os bastidores de cada cliente em ideias, roteiros e legendas.",
- recebe=["Bastidores dos clientes: fotos, vídeos, áudios, mensagens e anotações", "Ficha de cada cliente (tom, público, o que não pode)", "Briefing da Júlia para o conteúdo da BySocial"],
+ recebe=["Bastidores dos clientes: fotos, vídeos, áudios, mensagens e anotações", "Plano do mês e ficha estratégica de cada cliente, feitos pela Alice", "Briefing da Júlia para o conteúdo da BySocial"],
  entrega=["Três ideias de post por bastidor, cada uma com gancho", "Um roteiro de Reels cena a cena", "Legenda pronta com chamada para ação"],
  ferramentas=[("Escrita no Claude", "claude"), ("Google Drive para ler os bastidores", "conectado"), ("Trello, quadro de cada cliente (Panobianco - Academia, Nexo Companhia e Cuidado, Team Mr, Real One Agency, Agência Bysocial)", "conectado")],
  aprovacao=["Antes de qualquer roteiro ir para o cliente", "Quando o bastidor envolve preço, promoção, horário ou regra do cliente que ela não tem como confirmar", "Quando aparece pessoa que pode não ter autorizado imagem"],
@@ -351,6 +371,8 @@ APROV = {
           ["Mudança de verba, pausa ou campanha nova (quem mexe na conta é a By)" + LOTE]),
  "julia": (["Pauta da semana antes da produção: a Helena aprova"],
            ["Uso de case, número ou nome de cliente" + LOTE]),
+ "alice": (["Ficha estratégica e plano do mês: a Helena confere se tem fonte e se cabe na capacidade da equipe", "Conferência semanal dos roteiros: a Helena devolve para a Clara o que fugiu do plano"],
+          ["Objetivo ou meta que muda o que foi combinado com o cliente", "Plano que exige verba, contratação ou gravação extra", "Envio do plano ao cliente" + LOTE]),
  "clara": (["Roteiros, ideias e legendas: a Helena aprova", "Preço, promoção ou horário sem fonte: a Helena procura na ficha do cliente"],
            ["Envio ao cliente" + LOTE, "Pessoa que pode não ter autorizado o uso da imagem"]),
  "iris": (["Design, identidade e fidelidade ao texto aprovado: a Helena confere", "Falta logo ou cor: a Helena procura no Drive"],
@@ -448,6 +470,8 @@ def main():
     os.makedirs(f"{root}/docs", exist_ok=True)
 
     # prompts
+    for f in os.listdir(f"{root}/prompts"):
+        os.remove(f"{root}/prompts/{f}")
     for i, a in enumerate(AGENTS, 1):
         a["prompt"] = prompt(a)
         with open(f"{root}/prompts/{i:02d}-{slug(a['nome'])}.md", "w") as f:
@@ -461,8 +485,8 @@ def main():
     for a in AGENTS:
         M.append(f"| {a['nome']} | {a['cargo']} | {['','1','2','Cobertura'][a['andar']]} | {a['tarefa']} |")
     M += ["", "## Como o trabalho circula", "",
-          "Prospecção: Lia encontra → Helena aprova a lista → Duda faz o dossiê → Bela escreve a DM → Helena revisa → By aprova o lote e envia → Nina acompanha o funil → Vera monta a proposta → Helena revisa → By aprova valor e envia.", "",
-          "Conteúdo: bastidor chega (By, cliente ou Gabi) → Clara roteiriza → Helena aprova → Lara pauta a gravação quando precisa → Iris desenha → Helena confere → Maya deixa no Metricool como rascunho → By libera o lote → Sofia cuida dos comentários → Rita fecha o mês.", "",
+          "Prospecção: Lia encontra → Helena aprova a lista → Duda faz o dossiê → Bela escreve a DM → Helena revisa → By aprova e envia → Nina acompanha o funil → Vera monta a proposta → Helena revisa → By aprova valor e envia.", "",
+          "Conteúdo: Alice define o plano do mês de cada cliente → bastidor chega (By, cliente ou Gabi) → Clara roteiriza seguindo o plano → Helena aprova → Lara pauta a gravação quando precisa → Iris desenha → Helena confere → Maya deixa no Metricool como rascunho → By libera → Sofia cuida dos comentários → Rita fecha o mês → Alice ajusta o plano seguinte.", "",
           "Tráfego: Tina lê as campanhas → Helena confere → By decide a verba e mexe na conta → Tina pede criativo novo para Clara e Iris.", "",
           "Quem aprova: toda entrega e toda dúvida vão primeiro para a Helena. Ela aprova, manda refazer ou resolve. Quando a decisão é da By (algo que sai da agência, dinheiro, nome de cliente ou crise), a Helena não vai até a By: ela manda a própria agente subir, com a pergunta pronta.", ""]
     for k in (1, 2, 3):

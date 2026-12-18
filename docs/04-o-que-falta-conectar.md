@@ -6,7 +6,7 @@ Sem enfeite. Atualizado com o sistema de tabela e o modo real do escritório.
 
 | O quê | Como |
 |---|---|
-| As 16 agentes | Um Projeto no Claude para cada uma, com o prompt de `prompts/` nas instruções. Cada prompt tem entrada, saída, rotina, tom de voz, quem aprova, o momento exato de parar e as regras |
+| As 17 agentes | Um Projeto no Claude para cada uma, com o prompt de `prompts/` nas instruções. Cada prompt tem entrada, saída, rotina, tom de voz, quem aprova, o momento exato de parar e as regras |
 | Linha da tabela | Toda resposta de agente termina com `LINHA DA TABELA` no formato `Agente \| Tarefa \| Cliente \| Status \| Entrega \| Prazo \| O que espera da By` |
 | Escritório em modo real | Cole a tabela (Google Sheets, CSV ou as linhas das agentes) em **Atualizar com a tabela real**. Quem está `esperando a By` sobe até a sua porta; quem está `esperando a gerente` vai até a mesa da Helena. Ao aprovar, a linha vira `aprovado`, a agente desce e a tabela atualizada fica pronta para copiar de volta |
 | Helena como primeira aprovadora | Ela aprova, manda refazer ou manda a própria agente até você. Ela nunca vai até você |
@@ -43,7 +43,7 @@ Sem enfeite. Atualizado com o sistema de tabela e o modo real do escritório.
 ## Ordem sugerida
 
 1. Fichas dos clientes e tabela de preços (só você tem)
-2. Criar os 16 Projetos com os prompts
+2. Criar os 17 Projetos com os prompts
 3. Subir `02-tabela-de-tarefas.csv` no Google Sheets: é a sua central
 4. Autorizar o Instagram
 5. Uma semana com a rotina manual, colando a tabela no escritório no fim do dia
